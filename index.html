@@ -285,7 +285,7 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
   <section class="welcome" id="welcome" aria-hidden="true" tabindex="-1">
     <h2>¡Feliz Navidad, <span id="apodo">…</span>!</h2>
     <p>El viejito pascuero te dejó este regalo. Muy pronto aquí adentro vas a encontrar más sorpresas.</p>
-    <p class="sign">Con cariño, Mario</p>
+    <p class="sign">Con cariño, <span id="firma">Mario</span></p>
   </section>
 </main>
 
@@ -294,8 +294,8 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
   // A playful gate, not security: the page is public and the check runs in the browser.
   // name hash -> what the tag says after "Para:"
   const PEOPLE = {
-    "15cc26f087c296bd261bd091b94a0bc661de1539eb0309db5de4d684cb4f1583": "Amor",
-    "a43ac99afece09893a3385d24fa883610b592afaec8f4eebf7bd7e764c26ed24": "Mamá"
+    "15cc26f087c296bd261bd091b94a0bc661de1539eb0309db5de4d684cb4f1583": { para: "Amor", firma: "Mario" },
+    "a43ac99afece09893a3385d24fa883610b592afaec8f4eebf7bd7e764c26ed24": { para: "Mamá", firma: "Tocito" }
   };
   // hash of "name|password" for each person
   const KEYS = new Set([
@@ -341,9 +341,12 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
 
   const para = document.getElementById("para");
   const apodo = document.getElementById("apodo");
+  const firma = document.getElementById("firma");
   function updatePara(){
-    let who = "…";
-    try { who = PEOPLE[sha256(norm(form.user.value))] || "…"; } catch {}
+    let person = null;
+    try { person = PEOPLE[sha256(norm(form.user.value))] || null; } catch {}
+    const who = person ? person.para : "…";
+    firma.textContent = person ? person.firma : "Mario";
     if (para.textContent !== who) {
       para.textContent = who; apodo.textContent = who;
       para.classList.remove("pop"); void para.offsetWidth; if (who !== "…") para.classList.add("pop");
