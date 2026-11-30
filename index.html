@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Un regalo para Debora · Navidad 2026</title>
-<meta name="description" content="Un regalo de Navidad de Mario para Debora.">
+<title>Un regalo de Navidad · 2026</title>
+<meta name="description" content="Un regalo de Navidad de Mario.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f4d3a">
 <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -95,7 +95,9 @@ input{caret-color:var(--ribbon)}
   letter-spacing:-.01em;color:var(--ribbon-dark);text-wrap:balance
 }
 .fromto{font-family:"Caveat",cursive;font-size:1.45rem;line-height:1.2;margin:0 0 1.25rem;color:var(--ink-soft)}
-.fromto b{color:var(--ink);font-weight:700}
+.fromto b{color:var(--ink);font-weight:700;display:inline-block}
+.fromto b.pop{color:var(--ribbon-dark);animation:pop .5s var(--ease-out)}
+@keyframes pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
 .field{display:block;margin:0 0 1rem}
 .field span{display:block;font-size:.95rem;font-weight:500;color:var(--ink-soft);margin-bottom:.2rem}
 .field input{
@@ -261,7 +263,7 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
     <div class="string" aria-hidden="true"></div>
     <form class="tag" id="tag" autocomplete="off" novalidate>
       <h1>¡Un regalo para ti!</h1>
-      <p class="fromto">Para: <b>Debora</b> · De: <b>Mario</b></p>
+      <p class="fromto">Para: <b id="para">…</b> · De: <b>Mario</b></p>
 
       <label class="field">
         <span>Tu nombre</span>
@@ -281,7 +283,7 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
   </div>
 
   <section class="welcome" id="welcome" aria-hidden="true" tabindex="-1">
-    <h2>¡Feliz Navidad, Debora!</h2>
+    <h2>¡Feliz Navidad, <span id="apodo">…</span>!</h2>
     <p>El viejito pascuero te dejó este regalo. Muy pronto aquí adentro vas a encontrar más sorpresas.</p>
     <p class="sign">Con cariño, Mario</p>
   </section>
@@ -290,7 +292,16 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
 <script>
 (() => {
   // A playful gate, not security: the page is public and the check runs in the browser.
-  const KEY = "d056f8a9dd18d79f72574824c999bffab2842ec79d17f3c4640e5c3ae166c336";
+  // name hash -> what the tag says after "Para:"
+  const PEOPLE = {
+    "15cc26f087c296bd261bd091b94a0bc661de1539eb0309db5de4d684cb4f1583": "Amor",
+    "a43ac99afece09893a3385d24fa883610b592afaec8f4eebf7bd7e764c26ed24": "Mamá"
+  };
+  // hash of "name|password" for each person
+  const KEYS = new Set([
+    "d056f8a9dd18d79f72574824c999bffab2842ec79d17f3c4640e5c3ae166c336",
+    "24a6c1c139ffe07dbe89dfff5b7bb6c804a24e6c5fb68877901e026172e3a868"
+  ]);
   // Only letters count: case, accents, spaces, dots and autocorrect punctuation are ignored.
   const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
   const normPass = norm;
@@ -318,7 +329,7 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
     if (!u || !p) { fail(!u ? "Escribe tu nombre en la tarjeta." : "Falta la contraseña secreta."); (u ? form.pass : form.user).focus(); return; }
     btn.disabled = true;
     let ok = false;
-    try { ok = sha256(u + "|" + p) === KEY; } catch { ok = false; }
+    try { ok = KEYS.has(sha256(u + "|" + p)); } catch { ok = false; }
     btn.disabled = false;
     if (!ok) { fail("Mmm… esa no es. Revisa el nombre y la contraseña."); form.pass.select(); return; }
     msg.textContent = "";
@@ -328,7 +339,18 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
     setTimeout(() => welcome.focus({preventScroll:true}), 1300);
   });
 
-  form.user.addEventListener("input", () => { msg.textContent = ""; });
+  const para = document.getElementById("para");
+  const apodo = document.getElementById("apodo");
+  function updatePara(){
+    let who = "…";
+    try { who = PEOPLE[sha256(norm(form.user.value))] || "…"; } catch {}
+    if (para.textContent !== who) {
+      para.textContent = who; apodo.textContent = who;
+      para.classList.remove("pop"); void para.offsetWidth; if (who !== "…") para.classList.add("pop");
+    }
+  }
+  form.user.addEventListener("input", () => { msg.textContent = ""; updatePara(); });
+  updatePara();
   form.pass.addEventListener("input", () => { msg.textContent = ""; });
 })();
 </script>
