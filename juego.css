@@ -142,8 +142,20 @@ body.jugando .welcome{display:none}
 .piezas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.3rem .5rem;font-size:.86rem}
 .piezas li{display:flex;align-items:center;gap:.35rem;color:#9f9580}
 .piezas li::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #9f9580;flex:none}
+.piezas li .txt{position:relative;letter-spacing:.04em}
 .piezas li.ok{color:var(--foil-soft)}
 .piezas li.ok::before{background:var(--foil);border-color:var(--foil)}
+.piezas li.ok .txt{letter-spacing:0;color:#cdbf98}
+.piezas li.ok .txt::after{ /* la tachadura */
+  content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;border-radius:2px;
+  background:var(--ribbon);transform-origin:left center;transform:scaleX(1)
+}
+.piezas li.nueva .txt{animation:aparecePieza .45s var(--ease-out)}
+.piezas li.nueva .txt::after{animation:tacha .5s var(--ease-out) .55s both}
+.piezas li.nueva::before{animation:salta .45s var(--ease-out) .55s both}
+@keyframes aparecePieza{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes tacha{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){ .piezas li.nueva .txt,.piezas li.nueva .txt::after,.piezas li.nueva::before{animation:none} }
 
 .regalo .p{opacity:0;transform-box:view-box;transform-origin:50px 60px;transition:opacity .4s ease, transform .55s var(--ease-out)}
 .regalo .p.on{opacity:1}

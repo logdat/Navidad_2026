@@ -224,10 +224,15 @@
       <div class="monton">${cajas}</div>
       <div class="armado">
         <div class="bandeja">${regalo(Math.min(s.piezas, 4))}${s.piezas >= N ? misterio("chico") : ""}</div>
-        <ul class="piezas">${PIEZAS.map((p, i) => `<li class="${i < s.piezas ? "ok" : ""}">${p.nombre[0].toUpperCase() + p.nombre.slice(1)}</li>`).join("")}</ul>
+        <ul class="piezas" aria-label="Lo que llevas encontrado">${PIEZAS.map((p, i) => item(p, i < s.piezas)).join("")}</ul>
       </div>`, "buscando");
     mesa.querySelectorAll(".caja").forEach(b => b.onclick = () => abre(+b.dataset.k, b));
   }
+
+  // Cada pieza de la lista: escondida ("???") hasta encontrarla; entonces aparece su nombre y se tacha.
+  const item = (p, ok, nueva = false) => ok
+    ? `<li class="ok${nueva ? " nueva" : ""}"><span class="txt">${p.nombre[0].toUpperCase() + p.nombre.slice(1)}</span></li>`
+    : `<li><span class="txt">???</span></li>`;
 
   function avisa(texto, tono) {
     const a = mesa.querySelector(".aviso");
@@ -253,7 +258,7 @@
         guarda();
         if (i < 4) mesa.querySelector(".armado .regalo").outerHTML = regalo(s.piezas, i);
         else mesa.querySelector(".bandeja").insertAdjacentHTML("beforeend", misterio("chico nueva"));
-        mesa.querySelectorAll(".piezas li")[i].classList.add("ok");
+        mesa.querySelectorAll(".piezas li")[i].outerHTML = item(PIEZAS[i], true, true);
         avisa(PIEZAS[i].aviso, "bien");
         if (s.piezas === N) { s.fase = "sorpresa"; guarda(); setTimeout(sorpresa, 1200); }
         return;
