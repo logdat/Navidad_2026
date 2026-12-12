@@ -97,6 +97,8 @@ input{caret-color:var(--ribbon)}
 }
 .fromto{font-family:"Caveat",cursive;font-size:1.45rem;line-height:1.2;margin:0 0 1.25rem;color:var(--ink-soft)}
 .fromto b{color:var(--ink);font-weight:700;display:inline-block}
+.fromto b{transition:filter .5s var(--ease-out), opacity .5s ease}
+.fromto b.oculto{filter:blur(5px);opacity:.75;user-select:none}
 .fromto b.pop{color:var(--ribbon-dark);animation:pop .5s var(--ease-out)}
 @keyframes pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
 .field{display:block;margin:0 0 1rem}
@@ -264,7 +266,7 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
     <div class="string" aria-hidden="true"></div>
     <form class="tag" id="tag" autocomplete="off" novalidate>
       <h1>¡Un regalo para ti!</h1>
-      <p class="fromto">Para: <b id="para">…</b> · De: <b>Mario</b></p>
+      <p class="fromto">Para: <b id="para" class="oculto" aria-label="oculto">Alguien</b> · De: <b id="de" class="oculto" aria-label="oculto">Alguien</b></p>
 
       <label class="field">
         <span>Tu nombre</span>
@@ -350,16 +352,25 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
   const para = document.getElementById("para");
   const apodo = document.getElementById("apodo");
   const firma = document.getElementById("firma");
+  const de = document.getElementById("de");
+  // Mientras no se reconozca el nombre, "Para" y "De" quedan difuminados.
+  function muestra(el, texto){
+    const oculto = texto === null;
+    const nuevo = oculto ? "Alguien" : texto;
+    if (el.textContent === nuevo && el.classList.contains("oculto") === oculto) return;
+    el.textContent = nuevo;
+    el.classList.toggle("oculto", oculto);
+    if (oculto) el.setAttribute("aria-label", "oculto"); else el.removeAttribute("aria-label");
+    el.classList.remove("pop"); void el.offsetWidth; if (!oculto) el.classList.add("pop");
+  }
   function updatePara(){
     let person = null;
     try { person = PEOPLE[sha256(norm(form.user.value))] || null; } catch {}
     current = person;
-    const who = person ? person.para : "…";
+    muestra(para, person ? person.para : null);
+    muestra(de, person ? person.firma : null);
+    apodo.textContent = person ? person.para : "…";
     firma.textContent = person ? person.firma : "Mario";
-    if (para.textContent !== who) {
-      para.textContent = who; apodo.textContent = who;
-      para.classList.remove("pop"); void para.offsetWidth; if (who !== "…") para.classList.add("pop");
-    }
   }
   form.user.addEventListener("input", () => { msg.textContent = ""; updatePara(); });
   updatePara();
