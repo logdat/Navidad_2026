@@ -1,0 +1,66 @@
+/* Juego de la Familia: «Ayuda a Mía a encontrar el regalo que les dejó» */
+.mesa.mia h2{margin-bottom:.15rem}
+.sala{
+  position:relative;margin:.7rem 0 .6rem;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,var(--tag) 0 62%,#a9774a 62% 100%);
+  aspect-ratio:1 / 1.02;
+}
+.sala::after{ /* tablas del piso */
+  content:"";position:absolute;left:0;right:0;top:62%;bottom:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.12) 46px 48px);
+}
+.escondites{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);padding:.4rem;gap:.3rem;z-index:1}
+.lugar{
+  position:relative;border:0;background:transparent;padding:0;cursor:pointer;border-radius:12px;
+  display:grid;place-items:end center;transition:background-color .2s ease;
+}
+.lugar:hover{background:rgba(255,255,255,.12)}
+.lugar:focus-visible{outline:3px solid var(--ribbon);outline-offset:-3px}
+.lugar svg{width:88%;height:auto;max-height:86%;overflow:visible}
+.lugar .nombre{
+  position:absolute;left:50%;top:.25rem;transform:translateX(-50%);white-space:nowrap;
+  font:600 .72rem/1 "Fredoka",sans-serif;color:var(--ink);background:rgba(236,217,173,.9);
+  padding:.2rem .45rem;border-radius:999px;
+}
+.lugar.piso .nombre{top:auto;bottom:.25rem}
+.lugar.piso svg{margin-bottom:1.1rem;max-height:70%}
+.lugar.revisado svg{opacity:.45;filter:grayscale(.6)}
+.lugar.revisado .nombre{text-decoration:line-through;text-decoration-color:var(--ribbon);text-decoration-thickness:2px}
+.lugar.aqui svg{animation:sacude .5s ease 2}
+
+/* Mía */
+.mia-perrita{
+  position:absolute;left:0;top:0;width:28%;height:auto;z-index:2;pointer-events:none;overflow:visible;
+  transition:transform .75s var(--ease-out);
+}
+.mia-perrita .cola{transform-box:fill-box;transform-origin:10% 90%;animation:cola .5s ease-in-out infinite}
+@keyframes cola{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+.mia-perrita.olfatea .cabeza{transform-box:view-box;transform-origin:30px 40px;animation:olfato .35s ease-in-out 4}
+@keyframes olfato{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg) translateY(3px)}}
+.mia-perrita.salta .cuerpo{transform-box:view-box;transform-origin:50px 90px;animation:brinco .5s ease-in-out 3}
+@keyframes brinco{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.mia-perrita .lengua{transform-box:fill-box;transform-origin:top center;animation:jadea .6s ease-in-out infinite}
+@keyframes jadea{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.25)}}
+
+.pista-mia{
+  margin:0;padding:.55rem .75rem;border-radius:12px;text-align:center;min-height:2.6rem;
+  display:grid;place-items:center;font:500 .98rem/1.35 "Fredoka",sans-serif;
+  background:rgba(243,234,210,.08);color:#f3ead2
+}
+.pista-mia.caliente{background:rgba(200,16,46,.28);color:#ffe3e6}
+.pista-mia.tibio{background:rgba(233,185,73,.22);color:#fff3cf}
+.pista-mia.frio{background:rgba(47,111,176,.3);color:#e3efff}
+.pista-mia.salta{animation:salta .45s var(--ease-out)}
+
+/* hallazgo */
+.hallazgo{text-align:center}
+.hallazgo .regalito{width:130px;height:auto;margin:.2rem auto 0;display:block;animation:rebota 1.6s ease-in-out infinite}
+.hallazgo .mia-grande{width:120px;height:auto;display:block;margin:-.4rem auto 0}
+.huellas{display:flex;justify-content:center;gap:.5rem;margin-top:.6rem}
+.huellas svg{width:20px;height:20px;opacity:.85}
+.huellas svg:nth-child(odd){transform:translateY(6px) rotate(-12deg)}
+.huellas svg:nth-child(even){transform:rotate(12deg)}
+
+@media (prefers-reduced-motion: reduce){
+  .mia-perrita,.mia-perrita *,.hallazgo .regalito{animation:none!important;transition:none!important}
+}
