@@ -40,29 +40,62 @@
       <path d="M68 52c10 8 14 20 10 34" stroke="#e9b949" stroke-width="2" fill="none"/>` }
   ];
 
-  // Mía, poodle negra, mirando a la izquierda.
+  // Mía: perrita negra de pelo largo y ondulado, flequillo sobre los ojos,
+  // orejas largas y una cana grande en la oreja izquierda. Mira hacia la izquierda.
   const mia = (clase = "") => `
     <svg class="${clase}" viewBox="0 0 100 100" aria-hidden="true">
-      <ellipse cx="54" cy="94" rx="34" ry="4" fill="#000" opacity=".22"/>
+      <ellipse cx="56" cy="95" rx="36" ry="4" fill="#000" opacity=".22"/>
       <g class="cuerpo">
-        <g class="cola"><path d="M84 60c4-6 6-12 6-18" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="90" cy="38" r="7" fill="#1b1b1b"/><circle cx="88" cy="36" r="2.5" fill="#333"/></g>
-        <rect x="34" y="70" width="6" height="18" rx="3" fill="#1b1b1b"/><rect x="46" y="70" width="6" height="18" rx="3" fill="#1b1b1b"/>
-        <rect x="68" y="70" width="6" height="18" rx="3" fill="#1b1b1b"/><rect x="78" y="70" width="6" height="18" rx="3" fill="#1b1b1b"/>
-        <circle cx="37" cy="88" r="5.5" fill="#1b1b1b"/><circle cx="49" cy="88" r="5.5" fill="#1b1b1b"/><circle cx="71" cy="88" r="5.5" fill="#1b1b1b"/><circle cx="81" cy="88" r="5.5" fill="#1b1b1b"/>
-        <circle cx="44" cy="62" r="13" fill="#1b1b1b"/><circle cx="58" cy="60" r="14" fill="#1b1b1b"/><circle cx="72" cy="62" r="13" fill="#1b1b1b"/><circle cx="60" cy="70" r="12" fill="#1b1b1b"/>
-        <circle cx="54" cy="55" r="3" fill="#333"/><circle cx="68" cy="57" r="2.5" fill="#333"/>
+        <g class="cola">
+          <path d="M83 62c6-4 9-11 8-19" stroke="#161616" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M91 43l3-4-1 6 4-2-3 5 3 1-5 2" fill="#161616"/>
+          <path d="M86 58c3-4 5-9 5-14" stroke="#333" stroke-width="1.2" fill="none"/>
+        </g>
+        <!-- patas -->
+        <path d="M40 70v16l2 2 2-2 2 2 2-2V70z" fill="#141414"/><path d="M50 70v17l2 2 2-2 2 2 2-2V70z" fill="#161616"/>
+        <path d="M70 70v16l2 2 2-2 2 2 2-2V70z" fill="#141414"/><path d="M79 70v17l2 2 2-2 2 2 2-2V70z" fill="#161616"/>
+        <!-- cuerpo peludo -->
+        <path d="M35 58c1-9 12-14 25-13 13 1 23 5 27 13 2 6 1 11-2 14H38c-3-3-4-8-3-14z" fill="#161616"/>
+        <path d="M37 70l2 7 3-5 3 7 3-6 3 7 3-6 3 7 3-6 3 7 3-6 3 7 3-6 3 6 3-7 2 5V67H37z" fill="#161616"/>
+        <g stroke="#343434" stroke-width="1.3" fill="none" stroke-linecap="round">
+          <path d="M46 51c3 3 3 7 0 10s-3 7 0 9"/><path d="M56 49c3 3 3 7 0 10s-3 7 0 10"/>
+          <path d="M66 50c3 3 3 7 0 10s-3 7 0 10"/><path d="M76 53c3 3 3 7 0 10s-3 6 0 9"/>
+        </g>
+        <!-- collar -->
+        <rect x="32" y="45" width="15" height="5" rx="2.5" fill="#c8102e" transform="rotate(-28 40 47)"/>
+        <circle cx="38" cy="53" r="2.8" fill="#e9b949"/>
         <g class="cabeza">
-          <path d="M34 50l4 6-6 2" fill="#c8102e"/>
-          <rect x="30" y="47" width="16" height="6" rx="3" fill="#c8102e" transform="rotate(-20 38 50)"/>
-          <circle cx="36" cy="57" r="3" fill="#e9b949"/>
-          <circle cx="32" cy="36" r="13" fill="#1b1b1b"/>
-          <circle cx="32" cy="22" r="8" fill="#1b1b1b"/><circle cx="26" cy="24" r="6" fill="#1b1b1b"/><circle cx="38" cy="24" r="6" fill="#1b1b1b"/>
-          <circle cx="30" cy="20" r="2.5" fill="#333"/>
-          <ellipse cx="42" cy="42" rx="6" ry="11" fill="#141414"/><circle cx="42" cy="52" r="5" fill="#141414"/>
-          <ellipse cx="18" cy="40" rx="11" ry="7" fill="#1b1b1b"/>
-          <circle cx="9" cy="39" r="3.2" fill="#000"/><circle cx="8.2" cy="38.2" r="1" fill="#666"/>
-          <circle cx="27" cy="33" r="2.6" fill="#000"/><circle cx="26.2" cy="32.2" r="1" fill="#fff"/>
-          <path class="lengua" d="M14 45c0 5 2 7 4 7s3-3 3-7z" fill="#f28ca0"/>
+          <!-- cabeza y hocico -->
+          <path d="M17 31c0-10 7-16 16-16 9 0 15 7 15 15 0 7-3 11-6 14l-14 3c-6 0-11-6-11-16z" fill="#161616"/>
+          <path d="M19 19l-1-6 5 4 2-7 3 6 4-6 2 7 5-4-1 7 5-1-4 5z" fill="#161616"/>
+          <ellipse cx="15" cy="38" rx="11" ry="8.5" fill="#161616"/>
+          <path class="lengua" d="M12 45c0 4 1.5 6 3 6s2.5-2 2.5-6z" fill="#f28ca0"/>
+          <!-- barba desordenada -->
+          <path d="M6 40c0 7 3 13 6 15l2-4 2 5 3-5 2 4 3-5 2 3c1-4 0-8-1-11z" fill="#161616"/>
+          <g stroke="#333" stroke-width="1" fill="none" stroke-linecap="round">
+            <path d="M10 43c0 4 1 7 2 9"/><path d="M16 44c0 4 0 6 1 9"/><path d="M21 42c1 3 1 6 0 8"/>
+          </g>
+          <!-- nariz -->
+          <ellipse cx="7" cy="35.5" rx="4.2" ry="3.4" fill="#050505"/>
+          <ellipse cx="6.2" cy="34.4" rx="1.4" ry=".8" fill="#9a8f80"/>
+          <!-- ojo asomándose entre el flequillo -->
+          <circle cx="24" cy="30" r="2.8" fill="#4a3020"/><circle cx="24" cy="30" r="1.6" fill="#000"/><circle cx="23.2" cy="29.2" r=".8" fill="#fff"/>
+          <g stroke="#161616" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M18 20c-2 4-2 8 0 13"/><path d="M22 18c-1 4-1 7 0 10"/><path d="M28 18c1 4 1 8-1 13"/><path d="M31 19c1 5 1 9 0 13"/>
+          </g>
+          <g stroke="#3a3a3a" stroke-width="1" fill="none" stroke-linecap="round">
+            <path d="M20 21c-1 3-1 6 0 9"/><path d="M29 20c1 3 1 6 0 9"/><path d="M35 19c2 3 3 6 2 9"/>
+          </g>
+          <!-- oreja izquierda, larga, ondulada y peluda, con su cana -->
+          <path d="M31 21c9-5 17 1 18 10 1 7 3 13 2 20 0 4-1 7-2 9l-2-3-2 5-2-4-3 5-2-5-3 4-1-5-2 2c-3-10-5-25-1-38z" fill="#121212"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M37 24c3 5 1 9 3 14s0 10 2 15 0 7 0 9" stroke="#d8d4cd" stroke-width="2.6" opacity=".95"/>
+            <path d="M40 24c3 5 2 9 4 14s0 9 2 14 0 6-1 8" stroke="#a9a49c" stroke-width="2" opacity=".9"/>
+            <path d="M35 28c2 5 0 9 2 14s0 9 1 14" stroke="#c2bdb5" stroke-width="1.4" opacity=".85"/>
+            <path d="M43 27c2 5 1 9 3 13s0 8 1 12" stroke="#ece9e4" stroke-width="1" opacity=".8"/>
+            <path d="M33 30c1 6-1 12 1 18s0 7 1 10" stroke="#2c2c2c" stroke-width="1.2"/>
+            <path d="M47 30c1 6 0 11 1 16s0 6 0 9" stroke="#2c2c2c" stroke-width="1.2"/>
+          </g>
         </g>
       </g>
     </svg>`;

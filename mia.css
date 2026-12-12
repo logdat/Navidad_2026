@@ -55,7 +55,7 @@
 /* hallazgo */
 .hallazgo{text-align:center}
 .hallazgo .regalito{width:130px;height:auto;margin:.2rem auto 0;display:block;animation:rebota 1.6s ease-in-out infinite}
-.hallazgo .mia-grande{width:120px;height:auto;display:block;margin:-.4rem auto 0}
+.hallazgo .mia-grande{width:150px;height:auto;display:block;margin:-.4rem auto 0}
 .huellas{display:flex;justify-content:center;gap:.5rem;margin-top:.6rem}
 .huellas svg{width:20px;height:20px;opacity:.85}
 .huellas svg:nth-child(odd){transform:translateY(6px) rotate(-12deg)}
