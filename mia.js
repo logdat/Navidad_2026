@@ -24,40 +24,32 @@
       <rect x="4" y="48" width="16" height="32" rx="8" fill="#a50f26"/><rect x="80" y="48" width="16" height="32" rx="8" fill="#a50f26"/>
       <rect x="22" y="56" width="56" height="12" rx="5" fill="#c8102e"/>
       <rect x="14" y="78" width="6" height="10" fill="#4a2c14"/><rect x="80" y="78" width="6" height="10" fill="#4a2c14"/>` },
-    { nombre: "los cojines", f: 1, c: 0, dibujo: `
-      <path d="M14 62c0-14 6-20 18-20h20c12 0 16 6 16 20s-4 22-16 22H32c-12 0-18-8-18-22z" fill="#2f6fb0"/>
-      <path d="M38 72c0-12 6-18 16-18h18c10 0 14 6 14 18s-4 18-14 18H54c-10 0-16-6-16-18z" fill="#e9b949"/>
-      <path d="M48 64l24 20M72 64L48 84" stroke="#c48a14" stroke-width="2" opacity=".6"/>` },
+    { nombre: "la cama de Sari", etiqueta: "Cama Sari", f: 1, c: 0, dibujo: `
+      <rect x="6" y="34" width="11" height="50" rx="3" fill="#7a4a24"/>
+      <rect x="9" y="38" width="5" height="40" rx="2" fill="#94602f"/>
+      <rect x="12" y="56" width="82" height="20" rx="5" fill="#f3ead2"/>
+      <rect x="18" y="48" width="22" height="11" rx="5.5" fill="#fff"/>
+      <path d="M38 54h52a4 4 0 0 1 4 4v18H38z" fill="#c8102e"/>
+      <path d="M51 54v22M65 54v22M79 54v22" stroke="#8f0b20" stroke-width="2"/>
+      <rect x="6" y="74" width="88" height="8" rx="2" fill="#7a4a24"/>
+      <rect x="9" y="82" width="5" height="8" fill="#4a2c14"/><rect x="86" y="82" width="5" height="8" fill="#4a2c14"/>` },
     { nombre: "la camita de Mía", f: 1, c: 1, dibujo: `
-      <ellipse cx="50" cy="74" rx="40" ry="16" fill="#c8102e"/>
-      <ellipse cx="50" cy="70" rx="30" ry="10" fill="#f3ead2"/>
-      <path d="M44 68a3 3 0 1 0 0 .1M52 66a3 3 0 1 0 0 .1M58 70a3 3 0 1 0 0 .1" stroke="#c8102e" stroke-width="3" stroke-linecap="round"/>
-      <rect x="66" y="58" width="16" height="6" rx="3" fill="#e9b949" transform="rotate(-20 74 61)"/>` },
-    { nombre: "el canasto", f: 1, c: 2, dibujo: `
-      <path d="M18 54h64l-8 36H26z" fill="#b98a55"/>
-      <path d="M22 62h56M24 72h52M27 82h46" stroke="#8f6538" stroke-width="3"/>
-      <circle cx="38" cy="50" r="10" fill="#c8102e"/><circle cx="56" cy="48" r="11" fill="#2f6fb0"/><circle cx="68" cy="52" r="8" fill="#e9b949"/>
-      <path d="M68 52c10 8 14 20 10 34" stroke="#e9b949" stroke-width="2" fill="none"/>` }
+      <rect x="14" y="56" width="72" height="32" rx="8" fill="#7cc4ea"/>
+      <rect x="22" y="61" width="56" height="21" rx="5" fill="#c4e8fb"/>
+      <path d="M44 70a3 3 0 1 0 0 .1M52 68a3 3 0 1 0 0 .1M58 72a3 3 0 1 0 0 .1" stroke="#4a9cc8" stroke-width="3" stroke-linecap="round"/>
+      <rect x="64" y="54" width="16" height="6" rx="3" fill="#e9b949" transform="rotate(-20 72 57)"/>` },
+    { nombre: "el escritorio de Tatito", etiqueta: "Escritorio Tatito", f: 1, c: 2, dibujo: `
+      <rect x="6" y="50" width="88" height="7" rx="2" fill="#8a5a30"/>
+      <rect x="10" y="57" width="6" height="33" fill="#6b4423"/><rect x="84" y="57" width="6" height="33" fill="#6b4423"/>
+      <rect x="58" y="57" width="26" height="20" fill="#7a4e28"/><rect x="62" y="64" width="18" height="2.5" rx="1" fill="#e9b949"/>
+      <path d="M22 49l4-20h28l-4 20z" fill="#3a3a3a"/><path d="M25.5 46l3.2-14h22.6l-3.2 14z" fill="#9fd0f0"/>
+      <rect x="18" y="48" width="38" height="2.5" rx="1" fill="#555"/>
+      <rect x="64" y="41" width="8" height="9" rx="1.5" fill="#c8102e"/><path d="M72 43c3 0 3 5 0 5" stroke="#c8102e" stroke-width="1.5" fill="none"/>
+      <path d="M86 50V30l-7-5" stroke="#2a1a0c" stroke-width="2" fill="none"/><path d="M70 24l11-5 2 9z" fill="#e9b949"/>` }
   ];
 
-  // Mía: perrita negra peludita y feliz, estilo tierno (cabeza grande), orejas largas
-  // y un mechón de cana en la oreja izquierda (a la derecha de quien la mira).
-  const mia = (clase = "") => `
-    <svg class="${clase}" viewBox="0 0 100 100" aria-hidden="true">
-      <ellipse cx="58" cy="95" rx="34" ry="4" fill="#000" opacity=".2"/>
-      <g class="cuerpo">
-        <g class="cola">
-          <path d="M80 68c5-3 7-8 7-13" stroke="#1c1c1c" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <circle cx="88" cy="53" r="5.5" fill="#1c1c1c"/><circle cx="91" cy="48" r="4.5" fill="#1c1c1c"/><circle cx="86" cy="46" r="3.5" fill="#1c1c1c"/>
-        </g>
-        <!-- patitas -->
-        <rect x="46" y="76" width="9" height="16" rx="4.5" fill="#181818"/><rect x="57" y="78" width="9" height="15" rx="4.5" fill="#1c1c1c"/>
-        <rect x="70" y="78" width="9" height="15" rx="4.5" fill="#181818"/><rect x="79" y="76" width="9" height="16" rx="4.5" fill="#1c1c1c"/>
-        <!-- cuerpo de nube -->
-        <g fill="#1c1c1c"><circle cx="56" cy="70" r="13"/><circle cx="68" cy="67" r="13"/><circle cx="79" cy="71" r="10"/><circle cx="62" cy="78" r="11"/><circle cx="75" cy="79" r="9"/></g>
-        <g stroke="#3a3a3a" stroke-width="1.3" fill="none" stroke-linecap="round">
-          <path d="M62 62c3 2 3 5 0 7"/><path d="M72 63c3 2 3 5 0 7"/><path d="M67 73c3 2 3 5 0 7"/><path d="M78 70c2 2 2 4 0 6"/>
-        </g>
+  // Cabeza y collar de Mía, compartidos por sus dos poses.
+  const CABEZA = `
         <g class="cabeza">
           <!-- cabeza peludita -->
           <g fill="#1c1c1c">
@@ -95,9 +87,56 @@
           <path class="lengua" d="M35.6 52.6q2.4 6 4.8 0z" fill="#f28ca0"/>
           <path d="M31.5 50q2 2 6.5 1.2 4.5.8 6.5-1.2" stroke="#050505" stroke-width="1.4" fill="none" stroke-linecap="round"/>
         </g>
+`;
+  const COLLAR = `
         <!-- collar con cascabel -->
         <path d="M27 58q11 6 22 0" stroke="#c8102e" stroke-width="4" fill="none" stroke-linecap="round"/>
         <circle cx="38" cy="63" r="3" fill="#e9b949"/><path d="M36.5 63.5h3" stroke="#a87a1a" stroke-width=".8"/>
+`;
+
+  // Mía: perrita negra peludita y feliz, estilo tierno (cabeza grande), orejas largas
+  // y un mechón de cana en la oreja izquierda (a la derecha de quien la mira).
+  const mia = (clase = "") => `
+    <svg class="${clase}" viewBox="0 0 100 100" aria-hidden="true">
+      <ellipse cx="58" cy="95" rx="34" ry="4" fill="#000" opacity=".2"/>
+      <g class="cuerpo">
+        <g class="cola">
+          <path d="M80 68c5-3 7-8 7-13" stroke="#1c1c1c" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <circle cx="88" cy="53" r="5.5" fill="#1c1c1c"/><circle cx="91" cy="48" r="4.5" fill="#1c1c1c"/><circle cx="86" cy="46" r="3.5" fill="#1c1c1c"/>
+        </g>
+        <!-- patitas -->
+        <rect x="46" y="76" width="9" height="16" rx="4.5" fill="#181818"/><rect x="57" y="78" width="9" height="15" rx="4.5" fill="#1c1c1c"/>
+        <rect x="70" y="78" width="9" height="15" rx="4.5" fill="#181818"/><rect x="79" y="76" width="9" height="16" rx="4.5" fill="#1c1c1c"/>
+        <!-- cuerpo de nube -->
+        <g fill="#1c1c1c"><circle cx="56" cy="70" r="13"/><circle cx="68" cy="67" r="13"/><circle cx="79" cy="71" r="10"/><circle cx="62" cy="78" r="11"/><circle cx="75" cy="79" r="9"/></g>
+        <g stroke="#3a3a3a" stroke-width="1.3" fill="none" stroke-linecap="round">
+          <path d="M62 62c3 2 3 5 0 7"/><path d="M72 63c3 2 3 5 0 7"/><path d="M67 73c3 2 3 5 0 7"/><path d="M78 70c2 2 2 4 0 6"/>
+        </g>
+        ${CABEZA}${COLLAR}
+      </g>
+    </svg>`;
+
+  // Mía parada en dos patas, moviendo las manitos de arriba a abajo: "¡por favor!"
+  const miaPide = (clase = "") => `
+    <svg class="${clase} pide" viewBox="0 0 100 100" aria-hidden="true">
+      <ellipse cx="50" cy="95" rx="24" ry="3.5" fill="#000" opacity=".2"/>
+      <g class="levanta">
+        <g class="cola">
+          <path d="M60 86c8 0 13-4 14-11" stroke="#1c1c1c" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <circle cx="75" cy="72" r="5" fill="#1c1c1c"/><circle cx="78" cy="67" r="4" fill="#1c1c1c"/>
+        </g>
+        <ellipse cx="39" cy="90" rx="9" ry="4.5" fill="#181818"/><ellipse cx="61" cy="90" rx="9" ry="4.5" fill="#181818"/>
+        <g fill="#1c1c1c"><circle cx="50" cy="78" r="14"/><circle cx="50" cy="62" r="13"/><circle cx="41" cy="84" r="7"/><circle cx="59" cy="84" r="7"/></g>
+        <g stroke="#3a3a3a" stroke-width="1.3" fill="none" stroke-linecap="round">
+          <path d="M46 72c3 2 3 5 0 7"/><path d="M56 76c3 2 3 5 0 7"/>
+        </g>
+        <g transform="translate(12 -14)">${CABEZA}${COLLAR}</g>
+        <g class="manos">
+          <rect x="36" y="49" width="11" height="18" rx="5.5" fill="#202020" stroke="#4a4a4a" stroke-width="1.3" transform="rotate(-18 42 58)"/>
+          <rect x="53" y="49" width="11" height="18" rx="5.5" fill="#202020" stroke="#4a4a4a" stroke-width="1.3" transform="rotate(18 58 58)"/>
+          <ellipse cx="39.5" cy="51.5" rx="2.6" ry="2" fill="#f28ca0"/><ellipse cx="60.5" cy="51.5" rx="2.6" ry="2" fill="#f28ca0"/>
+          <path d="M37.5 48.6v-1.4M39.5 48.2v-1.6M41.5 48.6v-1.4M58.5 48.6v-1.4M60.5 48.2v-1.6M62.5 48.6v-1.4" stroke="#4a4a4a" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
       </g>
     </svg>`;
 
@@ -116,9 +155,11 @@
     </svg>`;
 
   // ---------- estado ----------
-  const nuevo = () => ({ escondite: Math.floor(Math.random() * LUGARES.length), revisados: [], encontrado: false });
+  const ESCONDITE = 3; // el regalo siempre está en la cama de Sari
+  const nuevo = () => ({ escondite: ESCONDITE, revisados: [], encontrado: false });
   let s;
   try { s = JSON.parse(localStorage.getItem(GUARDA)) || nuevo(); } catch { s = nuevo(); }
+  if (s.escondite !== ESCONDITE) s = nuevo(); // partidas antiguas con otro escondite
   const guarda = () => { try { localStorage.setItem(GUARDA, JSON.stringify(s)); } catch {} };
 
   let mesa, ocupado = false;
@@ -134,7 +175,7 @@
     const lugares = LUGARES.map((l, i) => `
       <button class="lugar${l.f ? " piso" : ""}${s.revisados.includes(i) ? " revisado" : ""}" type="button" data-i="${i}" aria-label="Buscar en ${l.nombre}">
         <svg viewBox="0 0 100 100" aria-hidden="true">${l.dibujo}</svg>
-        <span class="nombre">${l.nombre[0].toUpperCase() + l.nombre.slice(1)}</span>
+        <span class="nombre">${l.etiqueta || l.nombre[0].toUpperCase() + l.nombre.slice(1)}</span>
       </button>`).join("");
     pinta(`
       <h2>Ayuda a Mía a encontrar el regalo</h2>
@@ -157,7 +198,8 @@
     if (boton) {
       const b = boton.getBoundingClientRect();
       x = b.left - sala.left + b.width / 2 - w / 2;
-      y = b.bottom - sala.top - w * 0.95;
+      // en el piso se sube encima del mueble para no tapar el letrero
+      y = boton.classList.contains("piso") ? b.top - sala.top - w * 0.2 : b.bottom - sala.top - w * 0.95;
     } else {
       x = sala.width * 0.36 - w / 2;
       y = sala.height * 0.62 - w * 0.78;
@@ -195,19 +237,23 @@
 
   function encontrado(boton, perrita) {
     boton.classList.add("aqui");
-    perrita.classList.add("salta");
+    const tmp = document.createElement("div");
+    tmp.innerHTML = miaPide("mia-perrita").trim();
+    const parada = tmp.firstElementChild;
+    parada.style.transform = perrita.style.transform;
+    perrita.replaceWith(parada);
     const p = mesa.querySelector(".pista-mia");
     p.className = "pista-mia caliente salta";
-    p.textContent = "¡Guau! ¡Guau! ¡Lo encontraron!";
+    p.textContent = "¡Guau! ¡Guau! ¡Lo encontraron! Mía se para y les pide: ¡por favor, ábranlo en Navidad!";
     s.encontrado = true; guarda();
-    setTimeout(final, 1600);
+    setTimeout(final, 2600);
   }
 
   function final() {
     pinta(`
       <div class="hallazgo">
         ${regalito}
-        ${mia("mia-grande")}
+        ${miaPide("mia-grande")}
         <h2>¡Encontraron el regalo de Mía!</h2>
         <p class="dice">Estaba en ${LUGARES[s.escondite].nombre}. Mía se los dejó con mucho cariño… pero shh, se abre en Navidad.</p>
         <div class="huellas">${huella.repeat(5)}</div>

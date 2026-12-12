@@ -61,6 +61,12 @@
 .huellas svg:nth-child(odd){transform:translateY(6px) rotate(-12deg)}
 .huellas svg:nth-child(even){transform:rotate(12deg)}
 
+/* Mía parada pidiendo "por favor" */
+.pide .levanta{transform-box:view-box;transform-origin:50px 92px;animation:levanta .45s var(--ease-out)}
+@keyframes levanta{from{transform:scaleY(.6) translateY(10px)}to{transform:none}}
+.pide .manos{transform-box:view-box;animation:porfavor .32s ease-in-out infinite alternate}
+@keyframes porfavor{from{transform:translateY(-5px)}to{transform:translateY(3px)}}
+
 @media (prefers-reduced-motion: reduce){
-  .mia-perrita,.mia-perrita *,.hallazgo .regalito{animation:none!important;transition:none!important}
+  .mia-perrita,.mia-perrita *,.hallazgo .regalito,.hallazgo .mia-grande *{animation:none!important;transition:none!important}
 }
