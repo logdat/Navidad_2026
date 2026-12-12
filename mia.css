@@ -35,7 +35,7 @@
 }
 .mia-perrita .cola{transform-box:fill-box;transform-origin:10% 90%;animation:cola .5s ease-in-out infinite}
 @keyframes cola{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
-.mia-perrita.olfatea .cabeza{transform-box:view-box;transform-origin:30px 40px;animation:olfato .35s ease-in-out 4}
+.mia-perrita.olfatea .cabeza{transform-box:view-box;transform-origin:38px 50px;animation:olfato .35s ease-in-out 4}
 @keyframes olfato{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg) translateY(3px)}}
 .mia-perrita.salta .cuerpo{transform-box:view-box;transform-origin:50px 90px;animation:brinco .5s ease-in-out 3}
 @keyframes brinco{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
