@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0f4d3a">
 <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="juego.css">
 <style>
 @font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/caveat-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/caveat-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -287,14 +288,19 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
     <p>El viejito pascuero te dejó este regalo. Muy pronto aquí adentro vas a encontrar más sorpresas.</p>
     <p class="sign">Con cariño, <span id="firma">Mario</span></p>
   </section>
+
+  <section class="juego" id="juego" aria-hidden="true" aria-label="Juego: busca tu regalo">
+    <div class="mesa"></div>
+  </section>
 </main>
+<script src="juego.js"></script>
 
 <script>
 (() => {
   // A playful gate, not security: the page is public and the check runs in the browser.
   // name hash -> what the tag says after "Para:"
   const PEOPLE = {
-    "15cc26f087c296bd261bd091b94a0bc661de1539eb0309db5de4d684cb4f1583": { para: "Amor", firma: "Mario" },
+    "15cc26f087c296bd261bd091b94a0bc661de1539eb0309db5de4d684cb4f1583": { para: "Amor", firma: "Mario", juego: true },
     "a43ac99afece09893a3385d24fa883610b592afaec8f4eebf7bd7e764c26ed24": { para: "Mamá", firma: "Tocito" }
   };
   // hash of "name|password" for each person
@@ -335,16 +341,19 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
     msg.textContent = "";
     sessionStorage.setItem("regalo-abierto", "1");
     document.body.classList.add("open");
+    if (current && current.juego && window.Juego) { window.Juego.start(); return; }
     welcome.setAttribute("aria-hidden", "false");
     setTimeout(() => welcome.focus({preventScroll:true}), 1300);
   });
 
+  let current = null;
   const para = document.getElementById("para");
   const apodo = document.getElementById("apodo");
   const firma = document.getElementById("firma");
   function updatePara(){
     let person = null;
     try { person = PEOPLE[sha256(norm(form.user.value))] || null; } catch {}
+    current = person;
     const who = person ? person.para : "…";
     firma.textContent = person ? person.firma : "Mario";
     if (para.textContent !== who) {
