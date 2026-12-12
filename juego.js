@@ -23,14 +23,6 @@
     "un cascabel perdido"
   ];
 
-  // Pistas del regalo (un perfume). Nunca se nombra.
-  const PISTAS = [
-    "Es pequeño, pero se nota apenas entras a una pieza.",
-    "Va contigo a todas partes y nadie lo puede ver.",
-    "Cuando lo uses, me vas a recordar.",
-    "Viene en una botellita de vidrio… y no es para tomar."
-  ];
-
   const COLORES = [
     ["#c8102e", "#e9b949"], ["#e9b949", "#c8102e"], ["#f3ead2", "#0f4d3a"],
     ["#2f6fb0", "#f3ead2"], ["#c8102e", "#f3ead2"], ["#8a5cc2", "#e9b949"],
@@ -87,19 +79,23 @@
     </svg>`;
   };
 
-  // El regalo a oscuras: una silueta negra con signo de pregunta.
-  const misterio = (clase = "") => `
+  // El regalo a oscuras: una caja negra difuminada, para que no se adivine qué es.
+  let nMisterio = 0;
+  const misterio = (clase = "") => {
+    const id = "difumina" + (++nMisterio);
+    return `
     <svg class="misterio ${clase}" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="52" r="44" fill="#f4d58a" opacity=".18"/>
-      <g fill="#0b0b0b">
-        <rect x="30" y="30" width="40" height="58" rx="14"/>
-        <rect x="40" y="18" width="20" height="16" rx="5"/>
-        <ellipse cx="50" cy="16" rx="14" ry="5"/>
+      <defs><filter id="${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4.5"/></filter></defs>
+      <circle cx="50" cy="54" r="44" fill="#f4d58a" opacity=".16"/>
+      <g filter="url(#${id})" fill="#0b0b0b">
+        <rect x="22" y="34" width="56" height="50" rx="8"/>
+        <rect x="18" y="26" width="64" height="14" rx="6"/>
       </g>
       <text x="50" y="72" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="40" fill="#e9b949">?</text>
-      <path d="M78 22l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z" fill="#f4d58a" class="brillo"/>
-      <path d="M18 66l1.5 3.5 3.5.4-2.7 2.4.8 3.5-3.1-1.8-3.1 1.8.8-3.5-2.7-2.4 3.5-.4z" fill="#f4d58a" class="brillo b2"/>
+      <path d="M80 20l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z" fill="#f4d58a" class="brillo"/>
+      <path d="M16 68l1.5 3.5 3.5.4-2.7 2.4.8 3.5-3.1-1.8-3.1 1.8.8-3.5-2.7-2.4 3.5-.4z" fill="#f4d58a" class="brillo b2"/>
     </svg>`;
+  };
 
   const corazon = gastada => `<svg viewBox="0 0 24 24" class="${gastada ? "gastada" : ""}" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" fill="#e9b949"/></svg>`;
 
@@ -177,7 +173,7 @@
     const orden = [...Array(9).keys()];
     for (let i = orden.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [orden[i], orden[j]] = [orden[j], orden[i]]; }
     // orden[k] < N: la caja k trae una pieza; >= N: trae una sorpresa (SORPRESAS[orden[k] - N])
-    return { orden, abiertas: [], piezas: 0, fallos: 0, empezado: false, fase: "busca", pista: 0 };
+    return { orden, abiertas: [], piezas: 0, fallos: 0, empezado: false, fase: "busca" };
   };
   let s;
   try { s = JSON.parse(localStorage.getItem(GUARDA)) || nuevo(); } catch { s = nuevo(); }
@@ -387,25 +383,7 @@
       ${ESCENA.replace('class="busca"', 'class="busca" style="max-height:100px"')}
       <h2>Tu regalo ya está guardado</h2>
       <p class="dice">Te espera en el saco del viejito pascuero hasta Navidad. Y ojo: hay otro regalo escondido… muy pronto.</p>
-      <button class="secundaria" data-pistas type="button">¿Quieres una pista?</button>
       <p class="firma-final">Con amor, Mario</p>`, "panel");
-    mesa.querySelector("[data-pistas]").onclick = pistas;
-  }
-
-  function pistas() {
-    if (s.pista < 1) s.pista = 1;
-    guarda();
-    const lista = PISTAS.slice(0, s.pista).map((p, i) => `<li><span>Pista ${i + 1}</span>${p}</li>`).join("");
-    const hayMas = s.pista < PISTAS.length;
-    pinta(`
-      <h2>Pistas de tu regalo</h2>
-      <p class="dice">No te voy a decir qué es… pero el viejito pascuero te deja pistas.</p>
-      <ul class="pistas">${lista}</ul>
-      ${hayMas ? `<button class="accion" data-foco type="button">Otra pista</button>` : `<p class="dice" style="margin-top:.9rem">¿Adivinaste? Lo vas a descubrir en Navidad.</p>`}
-      <button class="secundaria" type="button">Volver</button>`, "panel");
-    const otra = mesa.querySelector(".accion");
-    if (otra) otra.onclick = () => { s.pista++; guarda(); pistas(); };
-    mesa.querySelector(".secundaria").onclick = final;
   }
 
   window.Juego = {
