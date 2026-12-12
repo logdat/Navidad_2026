@@ -61,6 +61,16 @@
 .huellas svg:nth-child(odd){transform:translateY(6px) rotate(-12deg)}
 .huellas svg:nth-child(even){transform:rotate(12deg)}
 
+/* Mía acostada */
+.acostada .acuesta{transform-box:view-box;transform-origin:50px 92px;animation:acuesta .7s var(--ease-out)}
+@keyframes acuesta{0%{transform:scaleY(1.25) translateY(-8px);opacity:.4}100%{transform:none;opacity:1}}
+.acostada .respira{transform-box:view-box;transform-origin:50px 90px;animation:respira 2.4s ease-in-out infinite}
+@keyframes respira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.04)}}
+.hallazgo .mia-final{min-height:150px;display:grid;place-items:end center}
+.hallazgo{position:relative}
+.corazon-sube{position:absolute;bottom:3rem;color:var(--ribbon);pointer-events:none;animation:subeCorazon 1.8s var(--ease-out) forwards;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+@keyframes subeCorazon{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-220px) scale(1.2);opacity:0}}
+
 /* Mía parada pidiendo "por favor" */
 .pide .levanta{transform-box:view-box;transform-origin:50px 92px;animation:levanta .45s var(--ease-out)}
 @keyframes levanta{from{transform:scaleY(.6) translateY(10px)}to{transform:none}}
@@ -68,5 +78,5 @@
 @keyframes porfavor{from{transform:translateY(-5px)}to{transform:translateY(3px)}}
 
 @media (prefers-reduced-motion: reduce){
-  .mia-perrita,.mia-perrita *,.hallazgo .regalito,.hallazgo .mia-grande *{animation:none!important;transition:none!important}
+  .mia-perrita,.mia-perrita *,.hallazgo .regalito,.hallazgo .mia-grande *,.corazon-sube{animation:none!important;transition:none!important}
 }

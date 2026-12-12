@@ -140,6 +140,29 @@
       </g>
     </svg>`;
 
+  // Mía acostada como en la foto: de frente, con las dos patitas estiradas hacia adelante.
+  const miaAcostada = (clase = "") => `
+    <svg class="${clase} acostada" viewBox="0 0 100 100" aria-hidden="true">
+      <ellipse cx="50" cy="93" rx="42" ry="4" fill="#000" opacity=".2"/>
+      <g class="acuesta">
+        <g class="respira">
+          <g class="cola"><circle cx="88" cy="74" r="5" fill="#1c1c1c"/><circle cx="92" cy="69" r="4" fill="#1c1c1c"/></g>
+          <g fill="#1c1c1c"><circle cx="18" cy="80" r="10"/><circle cx="31" cy="72" r="15"/><circle cx="50" cy="68" r="17"/><circle cx="69" cy="72" r="15"/><circle cx="82" cy="80" r="10"/><rect x="14" y="76" width="72" height="14" rx="7"/></g>
+          <g stroke="#3a3a3a" stroke-width="1.3" fill="none" stroke-linecap="round">
+            <path d="M22 74c3 2 3 5 0 7"/><path d="M76 74c3 2 3 5 0 7"/><path d="M84 79c2 2 2 4 0 6"/>
+          </g>
+        </g>
+        <g transform="translate(12 8)">${CABEZA}${COLLAR}</g>
+        <!-- patitas estiradas hacia adelante -->
+        <g>
+          <rect x="29" y="74" width="15" height="18" rx="7.5" fill="#202020" stroke="#3a3a3a" stroke-width="1.2"/>
+          <rect x="56" y="74" width="15" height="18" rx="7.5" fill="#202020" stroke="#3a3a3a" stroke-width="1.2"/>
+          <path d="M33 89v-3M36.5 90v-3.5M40 89v-3M60 89v-3M63.5 90v-3.5M67 89v-3" stroke="#4a4a4a" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M31 80c2-2 4-2 6 0M58 80c2-2 4-2 6 0" stroke="#3a3a3a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>`;
+
   const huella = `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#e9b949"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></g></svg>`;
 
   const regalito = `
@@ -253,14 +276,28 @@
     pinta(`
       <div class="hallazgo">
         ${regalito}
-        ${miaPide("mia-grande")}
-        <h2>¡Encontraron el regalo de Mía!</h2>
-        <p class="dice">Estaba en ${LUGARES[s.escondite].nombre}. Mía se los dejó con mucho cariño… pero shh, se abre en Navidad.</p>
+        <div class="mia-final">${miaPide("mia-grande")}</div>
+        <h2>¡Lo encontraste!</h2>
+        <p class="dice">Estaba en la cama de la Sari. Mía se los dejó con mucho cariño… Ojalá les guste, Familia.</p>
         <div class="huellas">${huella.repeat(5)}</div>
         <p class="firma-final">Con cariño, Mía</p>
-        <button class="secundaria" data-foco type="button">Jugar otra vez</button>
+        <button class="secundaria los-amo" data-foco type="button">Los amo ♥</button>
       </div>`, "mia panel");
-    mesa.querySelector(".secundaria").onclick = () => { s = nuevo(); guarda(); juego(); };
+    // después de pedir "por favor", Mía se acuesta como en la foto
+    const caja = mesa.querySelector(".mia-final");
+    setTimeout(() => { if (caja.isConnected) caja.innerHTML = miaAcostada("mia-grande"); }, 2400);
+    const hallazgo = mesa.querySelector(".hallazgo");
+    mesa.querySelector(".los-amo").onclick = () => {
+      for (let k = 0; k < 12; k++) {
+        const c = document.createElement("span");
+        c.className = "corazon-sube"; c.textContent = "♥"; c.setAttribute("aria-hidden", "true");
+        c.style.left = (8 + Math.random() * 84) + "%";
+        c.style.animationDelay = (Math.random() * .5) + "s";
+        c.style.fontSize = (1 + Math.random() * 1.2) + "rem";
+        hallazgo.appendChild(c);
+        setTimeout(() => c.remove(), 2400);
+      }
+    };
   }
 
   window.JuegoMia = {
