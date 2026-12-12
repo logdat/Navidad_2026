@@ -204,3 +204,14 @@ body.jugando .welcome{display:none}
 @media (prefers-reduced-motion: reduce){
   .regalo .p.nueva,.sorpresa .regalo,.arrastra .regalo,.guardar .santa2 .salto,.chispas i,.flecha{animation:none!important}
 }
+
+/* ===== v3: el regalo a oscuras ===== */
+.bandeja{position:relative;width:86px;height:86px}
+.bandeja .regalo{width:86px;height:86px}
+.misterio.chico{position:absolute;right:-14px;top:-16px;width:52px;height:52px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.misterio.nueva{animation:pieza .8s var(--ease-out)}
+.misterio .brillo{transform-box:fill-box;transform-origin:center;animation:titila 1.4s ease-in-out infinite}
+.misterio .b2{animation-delay:.6s}
+.sorpresa .misterio.grande{width:150px;height:150px;margin:-4.5rem auto .2rem;display:block;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4));animation:rebota 1.6s ease-in-out infinite}
+.piezas li:last-child{grid-column:1 / -1}
+@media (prefers-reduced-motion: reduce){ .misterio .brillo,.misterio.nueva,.sorpresa .misterio.grande{animation:none!important} }

@@ -3,22 +3,24 @@
 // con intentos limitados. Al completarlo sale la sorpresa y luego lo guarda en el saco.
 // Se arranca desde index.html con window.Juego.start().
 (() => {
-  const GUARDA = "juego-amor-v2";
-  const INTENTOS = 4; // equivocaciones permitidas antes de que el viejito ayude
+  const GUARDA = "juego-amor-v3";
+  const INTENTOS = 3; // equivocaciones permitidas antes de que el viejito ayude
 
   const PIEZAS = [
     { id: "caja", nombre: "la caja", aviso: "¡Encontraste la caja! Está vacía… falta envolverla." },
     { id: "papel", nombre: "el papel", aviso: "¡El papel de regalo! Ya va tomando forma." },
     { id: "cinta", nombre: "la cinta", aviso: "¡La cinta! Solo falta una cosa…" },
-    { id: "nombre", nombre: "tu nombre", aviso: "¡Tu nombre! Ahora sí es tuyo." }
+    { id: "nombre", nombre: "tu nombre", aviso: "¡Tu nombre! Ahora sí es tuyo… pero falta lo más importante." },
+    { id: "regalo", nombre: "el regalo", aviso: "¡Ahí está tu regalo! Pero está a oscuras…" }
   ];
+
+  const N = 5; // piezas: caja, papel, cinta, nombre y el regalo (a oscuras)
 
   const SORPRESAS = [
     "un calcetín solitario",
     "carbón (no es para ti)",
     "una galleta mordida por Rodolfo",
-    "un cascabel perdido",
-    "el gorro de un duende"
+    "un cascabel perdido"
   ];
 
   // Pistas del regalo (un perfume). Nunca se nombra.
@@ -84,6 +86,20 @@
       </g>
     </svg>`;
   };
+
+  // El regalo a oscuras: una silueta negra con signo de pregunta.
+  const misterio = (clase = "") => `
+    <svg class="misterio ${clase}" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="52" r="44" fill="#f4d58a" opacity=".18"/>
+      <g fill="#0b0b0b">
+        <rect x="30" y="30" width="40" height="58" rx="14"/>
+        <rect x="40" y="18" width="20" height="16" rx="5"/>
+        <ellipse cx="50" cy="16" rx="14" ry="5"/>
+      </g>
+      <text x="50" y="72" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="40" fill="#e9b949">?</text>
+      <path d="M78 22l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z" fill="#f4d58a" class="brillo"/>
+      <path d="M18 66l1.5 3.5 3.5.4-2.7 2.4.8 3.5-3.1-1.8-3.1 1.8.8-3.5-2.7-2.4 3.5-.4z" fill="#f4d58a" class="brillo b2"/>
+    </svg>`;
 
   const corazon = gastada => `<svg viewBox="0 0 24 24" class="${gastada ? "gastada" : ""}" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" fill="#e9b949"/></svg>`;
 
@@ -160,7 +176,7 @@
   const nuevo = () => {
     const orden = [...Array(9).keys()];
     for (let i = orden.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [orden[i], orden[j]] = [orden[j], orden[i]]; }
-    // orden[k] < 4: la caja k trae una pieza; >= 4: trae una sorpresa (SORPRESAS[orden[k] - 4])
+    // orden[k] < N: la caja k trae una pieza; >= N: trae una sorpresa (SORPRESAS[orden[k] - N])
     return { orden, abiertas: [], piezas: 0, fallos: 0, empezado: false, fase: "busca", pista: 0 };
   };
   let s;
@@ -190,8 +206,8 @@
 
   function textoCaja(k) {
     const q = s.orden[k];
-    if (q >= 4) return SORPRESAS[q - 4];
-    const i = s.abiertas.filter(x => s.orden[x] < 4).indexOf(k);
+    if (q >= N) return SORPRESAS[q - N];
+    const i = s.abiertas.filter(x => s.orden[x] < N).indexOf(k);
     const n = PIEZAS[i < 0 ? s.piezas : i].nombre;
     return "¡" + n[0].toUpperCase() + n.slice(1) + "!";
   }
@@ -199,7 +215,7 @@
   function busqueda(aviso, tono = "") {
     const cajas = s.orden.map((q, k) => {
       const abierta = s.abiertas.includes(k);
-      const premio = q < 4;
+      const premio = q < N;
       return `<button class="caja${abierta ? " abierta" : ""}${premio ? " premio" : ""}${conAyuda() && premio ? " ayuda" : ""}" type="button" data-k="${k}"
         aria-label="${abierta ? textoCaja(k) : "Regalo " + (k + 1) + ", sin abrir"}">${caja(COLORES[k])}<span class="que">${abierta ? textoCaja(k) : ""}</span></button>`;
     }).join("");
@@ -211,7 +227,7 @@
       <p class="aviso ${tono}" role="status" aria-live="polite">${aviso || "Abre los regalos para ir armando el tuyo. Tienes " + INTENTOS + " intentos: escoge con cuidado."}</p>
       <div class="monton">${cajas}</div>
       <div class="armado">
-        ${regalo(s.piezas)}
+        <div class="bandeja">${regalo(Math.min(s.piezas, 4))}${s.piezas >= N ? misterio("chico") : ""}</div>
         <ul class="piezas">${PIEZAS.map((p, i) => `<li class="${i < s.piezas ? "ok" : ""}">${p.nombre[0].toUpperCase() + p.nombre.slice(1)}</li>`).join("")}</ul>
       </div>`, "buscando");
     mesa.querySelectorAll(".caja").forEach(b => b.onclick = () => abre(+b.dataset.k, b));
@@ -236,25 +252,26 @@
       boton.querySelector(".que").textContent = textoCaja(k);
       boton.setAttribute("aria-label", textoCaja(k));
 
-      if (s.orden[k] < 4) {
+      if (s.orden[k] < N) {
         const i = s.piezas++;
         guarda();
-        mesa.querySelector(".armado .regalo").outerHTML = regalo(s.piezas, i);
+        if (i < 4) mesa.querySelector(".armado .regalo").outerHTML = regalo(s.piezas, i);
+        else mesa.querySelector(".bandeja").insertAdjacentHTML("beforeend", misterio("chico nueva"));
         mesa.querySelectorAll(".piezas li")[i].classList.add("ok");
         avisa(PIEZAS[i].aviso, "bien");
-        if (s.piezas === 4) { s.fase = "sorpresa"; guarda(); setTimeout(sorpresa, 1200); }
+        if (s.piezas === N) { s.fase = "sorpresa"; guarda(); setTimeout(sorpresa, 1200); }
         return;
       }
 
       s.fallos++;
       guarda();
       mesa.querySelectorAll(".vidas svg").forEach((v, i) => v.classList.toggle("gastada", i < s.fallos));
-      const que = SORPRESAS[s.orden[k] - 4];
+      const que = SORPRESAS[s.orden[k] - N];
       if (quedan() > 0) {
         avisa(`¡Ups! Era ${que}. Te ${quedan() === 1 ? "queda 1 intento" : "quedan " + quedan() + " intentos"}: escoge con cuidado.`, "mal");
       } else {
         avisa(`¡Era ${que}! Se acabaron los intentos… pero el viejito pascuero te da una ayudita: mira los que brillan.`, "mal");
-        s.orden.forEach((q, kk) => { if (q < 4) mesa.querySelector(`.caja[data-k="${kk}"]`).classList.add("ayuda"); });
+        s.orden.forEach((q, kk) => { if (q < N) mesa.querySelector(`.caja[data-k="${kk}"]`).classList.add("ayuda"); });
       }
     }, 380);
   }
@@ -276,9 +293,9 @@
     capa.innerHTML = `
       <div class="hoja">
         ${chispas()}
-        ${regalo(4)}
+        ${misterio("grande")}
         <h3 id="sorpresa-t">¡Aquí está tu regalo!</h3>
-        <p>Lo armaste completito: caja, papel, cinta y tu nombre.</p>
+        <p>Lo encontraste: caja, papel, cinta, tu nombre… y lo de adentro.</p>
         <p class="no-mires">Pero oye… todavía no puedes verlo.</p>
         <button class="accion" type="button">¿Y ahora qué hacemos?</button>
       </div>`;
