@@ -124,54 +124,121 @@
   const horas = n => n === 1 ? "1 hora" : n + " horas";
   const minutos = n => n === 1 ? "1 minuto" : n + " minutos";
 
+  // Punto (en coordenadas del dibujo) de donde sale la nube de cada uno: arriba de su cabeza.
+  const ANCLA = { santa: [131, 30], d1: [46, 98], d2: [264, 54] };
+
   function mostrar(mesa, alAbrir) {
     mesa.className = "mesa bloqueo";
     mesa.innerHTML = `
       <h2>Tu regalo todavía no está listo</h2>
       <p class="dice">El viejito pascuero y sus duendes lo están buscando por todo el taller.</p>
       <div class="taller">
-        ${ESCENA}
-        <button class="globo" type="button" aria-label="Siguiente">
+        <div class="nube" aria-hidden="true">
           <b class="quien"></b>
-          <span class="linea" role="status" aria-live="polite"></span>
-          <span class="seguir" aria-hidden="true">toca para seguir ›</span>
-        </button>
+          <span class="linea"><span class="dicho"></span><span class="resto"></span></span>
+          <span class="seguir">toca para seguir ›</span>
+        </div>
+        <span class="puff" style="--s:13px"></span><span class="puff" style="--s:9px"></span><span class="puff" style="--s:6px"></span>
+        ${ESCENA}
+        <p class="sr" role="status" aria-live="polite"></p>
       </div>
+      <button class="pasar" type="button">Siguiente ›</button>
       <p class="abre">El <b>lunes 21 de diciembre</b> podrás ayudarlo a buscarlo</p>
       <p class="falta"></p>`;
 
+    const taller = mesa.querySelector(".taller");
     const escena = mesa.querySelector(".escena-taller");
-    const globo = mesa.querySelector(".globo");
-    const quien = globo.querySelector(".quien"), linea = globo.querySelector(".linea");
+    const nube = mesa.querySelector(".nube");
+    const quien = nube.querySelector(".quien"), dicho = nube.querySelector(".dicho"), resto = nube.querySelector(".resto");
+    const puffs = [...mesa.querySelectorAll(".puff")];
+    const anuncio = mesa.querySelector(".sr");
     const falta = mesa.querySelector(".falta");
     const d1 = escena.querySelector(".d1"), d2 = escena.querySelector(".d2");
-    let i = -1, reloj = null, cuenta = null;
+    const lento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let i = -1, letra = 0, escribiendo = false, reloj = null, cuenta = null;
 
     const vivo = () => mesa.contains(escena);
 
-    function di(n) {
-      i = n % GUION.length;
-      const g = GUION[i], q = QUIENES[g.q];
-      escena.setAttribute("class", `escena-taller p-${g.pose}${g.q === "santa" ? " habla-santa" : ""}`);
-      for (const [el, id] of [[d1, "d1"], [d2, "d2"]]) {
-        el.classList.toggle("habla", g.q === id);
-        el.classList.toggle("asoma", g.q === id);
-      }
-      globo.style.setProperty("--x", q.x);
-      globo.classList.remove("cambia"); void globo.offsetWidth; globo.classList.add("cambia");
-      quien.textContent = q.nombre;
-      linea.textContent = g.t;
-      programa();
+    // Ubica la nube sobre quien habla y dibuja los puntitos que bajan hasta su cabeza.
+    function coloca() {
+      if (!vivo() || i < 0) return;
+      const [vx, vy] = ANCLA[GUION[i].q];
+      const t = taller.getBoundingClientRect(), e = escena.getBoundingClientRect();
+      const k = e.width / 320;
+      const ax = e.left - t.left + vx * k, ay = e.top - t.top + vy * k;
+      const w = nube.offsetWidth, h = nube.offsetHeight;
+      const left = Math.min(Math.max(ax - w / 2, 0), t.width - w);
+      const top = Math.max(0, e.top - t.top - 14 - h);
+      nube.style.left = left + "px";
+      nube.style.top = top + "px";
+      nube.style.setProperty("--ox", (ax - left) + "px");
+      const bx = Math.min(Math.max(ax, left + 26), left + w - 26), by = top + h;
+      [0.3, 0.6, 0.86].forEach((f, n) => {
+        puffs[n].style.left = (bx + (ax - bx) * f) + "px";
+        puffs[n].style.top = (by + (ay - by) * f) + "px";
+      });
     }
 
-    function programa() {
+    function boca(abierta) {
+      const q = GUION[i].q;
+      escena.classList.toggle("habla-santa", abierta && q === "santa");
+      d1.classList.toggle("habla", abierta && q === "d1");
+      d2.classList.toggle("habla", abierta && q === "d2");
+    }
+
+    function di(n) {
+      clearTimeout(reloj);
+      i = n % GUION.length;
+      const g = GUION[i];
+      escena.setAttribute("class", `escena-taller p-${g.pose}`);
+      d1.classList.toggle("asoma", g.q === "d1");
+      d2.classList.toggle("asoma", g.q === "d2");
+      quien.textContent = QUIENES[g.q].nombre;
+      dicho.textContent = "";
+      resto.textContent = g.t; // ocupa su lugar desde el inicio: la nube no crece mientras se escribe
+      anuncio.textContent = QUIENES[g.q].nombre + ": " + g.t;
+      nube.classList.remove("lista", "entra"); void nube.offsetWidth; nube.classList.add("entra");
+      taller.classList.add("con-nube");
+      coloca();
+      letra = 0;
+      escribiendo = true;
+      boca(true);
+      escribe();
+    }
+
+    // El texto va apareciendo letra a letra, con pausas en los puntos y comas.
+    function escribe() {
       clearTimeout(reloj);
       if (document.hidden) return;
-      const espera = Math.max(3400, GUION[i].t.length * 62);
-      reloj = setTimeout(() => { if (vivo()) di(i + 1); }, espera);
+      const t = GUION[i].t;
+      if (lento) letra = t.length;
+      if (letra >= t.length) return termina();
+      const c = t[letra++];
+      dicho.textContent = t.slice(0, letra);
+      resto.textContent = t.slice(letra);
+      const pausa = /[.…!?]/.test(c) ? 420 : c === "," ? 220 : 48;
+      reloj = setTimeout(escribe, pausa);
     }
 
-    globo.onclick = () => di(i + 1);
+    function termina() {
+      const t = GUION[i].t;
+      dicho.textContent = t; resto.textContent = "";
+      escribiendo = false;
+      boca(false);
+      nube.classList.add("lista");
+      espera();
+    }
+
+    // Después de terminar de hablar, deja la nube un rato para leer con calma.
+    function espera() {
+      clearTimeout(reloj);
+      if (document.hidden) return;
+      reloj = setTimeout(() => { if (vivo()) di(i + 1); }, 3200 + GUION[i].t.length * 32);
+    }
+
+    const sigue = () => { if (escribiendo) { clearTimeout(reloj); termina(); } else di(i + 1); };
+    taller.onclick = sigue;
+    mesa.querySelector(".pasar").onclick = sigue;
 
     function actualiza() {
       if (!vivo()) return clearInterval(cuenta);
@@ -190,11 +257,14 @@
     const alCambiarVisibilidad = () => {
       if (!vivo()) return document.removeEventListener("visibilitychange", alCambiarVisibilidad);
       escena.classList.toggle("pausa", document.hidden);
-      if (document.hidden) clearTimeout(reloj); else programa();
+      if (document.hidden) clearTimeout(reloj);
+      else if (escribiendo) escribe(); else espera();
     };
     document.addEventListener("visibilitychange", alCambiarVisibilidad);
+    const alRedimensionar = () => { if (!vivo()) return removeEventListener("resize", alRedimensionar); coloca(); };
+    addEventListener("resize", alRedimensionar);
 
-    di(0);
+    requestAnimationFrame(() => di(0));
     actualiza();
     cuenta = setInterval(actualiza, 20000);
   }
