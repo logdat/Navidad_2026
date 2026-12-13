@@ -269,7 +269,43 @@
     p.className = "pista-mia caliente salta";
     p.textContent = "¡Guau! ¡Guau! ¡Lo encontraron! Mía se para y les pide: ¡por favor, ábranlo en Navidad!";
     s.encontrado = true; guarda();
-    setTimeout(final, 2600);
+    // Mía se queda en la cama de Sari pidiendo "por favor" y aparece el aviso de esperar
+    setTimeout(espera, 2600);
+  }
+
+  // Aviso: esperar al resto de la familia. "Continuar" se habilita al escribir la palabra Listo.
+  const PALABRA = "listo";
+  const limpia = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+  function espera() {
+    if (!mesa.querySelector(".sala") || document.querySelector(".espera")) return;
+    const caja = document.createElement("div");
+    caja.className = "sorpresa espera";
+    caja.setAttribute("role", "dialog");
+    caja.setAttribute("aria-modal", "true");
+    caja.setAttribute("aria-labelledby", "titulo-espera");
+    caja.innerHTML = `
+      <div class="hoja">
+        ${miaPide("mia-chica")}
+        <h3 id="titulo-espera">¡Lo encontraste!</h3>
+        <p>Ahora espera al resto de la familia. Mía se queda cuidando el regalo en la cama de Sari.</p>
+        <p class="cuando">Cuando estén todos juntos, escriban <b>Listo</b> para continuar.</p>
+        <label class="clave-listo">
+          <span class="sr">Palabra para continuar</span>
+          <input type="text" placeholder="Escriban aquí…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </label>
+        <button class="accion" type="button" disabled>Continuar</button>
+      </div>`;
+    document.body.appendChild(caja); // fuera de la tarjeta para quedar centrado en pantalla
+    const campo = caja.querySelector("input"), boton = caja.querySelector(".accion");
+    const revisa = () => {
+      const ok = limpia(campo.value) === PALABRA;
+      boton.disabled = !ok;
+      campo.classList.toggle("ok", ok);
+    };
+    campo.addEventListener("input", revisa);
+    campo.addEventListener("keydown", e => { if (e.key === "Enter" && !boton.disabled) boton.click(); });
+    boton.onclick = () => { s.listo = true; guarda(); caja.remove(); final(); };
+    setTimeout(() => campo.focus({ preventScroll: true }), 650);
   }
 
   function final() {
@@ -307,8 +343,17 @@
       raiz.setAttribute("aria-hidden", "false");
       document.body.classList.add("jugando");
       guarda(); // fija el escondite desde el primer momento
-      if (s.encontrado) return final();
+      if (s.encontrado && s.listo) return final();
       juego(s.revisados.length ? "¡Volvieron! Sigamos buscando con Mía." : "");
+      if (s.encontrado) {
+        // ya lo habían encontrado pero faltaba que llegaran todos: Mía vuelve a la cama de Sari
+        requestAnimationFrame(() => {
+          const boton = mesa.querySelector(`.lugar[data-i="${s.escondite}"]`);
+          const perrita = mesa.querySelector(".mia-perrita");
+          mueve(perrita, boton);
+          setTimeout(() => encontrado(boton, perrita), 800);
+        });
+      }
     }
   };
 })();

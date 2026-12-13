@@ -61,6 +61,25 @@
 .huellas svg:nth-child(odd){transform:translateY(6px) rotate(-12deg)}
 .huellas svg:nth-child(even){transform:rotate(12deg)}
 
+/* Aviso: esperar al resto de la familia */
+.espera .mia-chica{width:120px;height:auto;display:block;margin:-4.4rem auto 0;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+.espera .cuando{margin-top:.55rem;font-weight:500;color:var(--ink)}
+.espera .cuando b{color:var(--ribbon-dark)}
+.clave-listo{display:block;margin:.8rem 0 .2rem}
+.clave-listo input{
+  width:100%;min-height:2.9rem;padding:.4rem .9rem;text-align:center;
+  font:700 1.5rem/1 "Caveat",cursive;color:var(--ink);
+  background:rgba(255,255,255,.5);border:2px dashed var(--ink-soft);border-radius:12px;
+  transition:border-color .2s ease, background-color .2s ease
+}
+.clave-listo input::placeholder{color:#8a7458}
+.clave-listo input:focus-visible{outline:3px solid var(--foil);outline-offset:2px}
+.clave-listo input.ok{border-style:solid;border-color:#1f6b48;background:#e4f2e8}
+.espera .accion{margin-top:.6rem}
+.espera .accion:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.espera .accion:disabled:hover{background:var(--ribbon)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 /* Mía acostada */
 .acostada .acuesta{transform-box:view-box;transform-origin:50px 92px;animation:acuesta .7s var(--ease-out)}
 @keyframes acuesta{0%{transform:scaleY(1.25) translateY(-8px);opacity:.4}100%{transform:none;opacity:1}}
