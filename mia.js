@@ -313,10 +313,11 @@
       <div class="hallazgo">
         ${regalito}
         <div class="mia-final">${miaPide("mia-grande")}</div>
-        <h2>¡Lo encontraste!</h2>
-        <p class="dice">Estaba en la cama de la Sari. Mía se los dejó con mucho cariño… Ojalá les guste, Familia.</p>
+        <h2>Familia, ya pueden abrirlo</h2>
+        <p class="dice">Les dejé este regalito para que sepan que sigo con ustedes.</p>
+        <p class="dice">Sigo en la cama de la Sari, a los pies del escritorio del Tatito y en cada rincón donde fuimos felices. Gracias por quererme tanto.</p>
         <div class="huellas">${huella.repeat(5)}</div>
-        <p class="firma-final">Con cariño, Mía</p>
+        <p class="firma-final">Siempre con ustedes, Mía</p>
         <button class="secundaria los-amo" data-foco type="button">Los amo ♥</button>
       </div>`, "mia panel");
     // después de pedir "por favor", Mía se acuesta como en la foto

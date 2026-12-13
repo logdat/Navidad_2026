@@ -87,6 +87,7 @@
 @keyframes respira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.04)}}
 .hallazgo .mia-final{min-height:150px;display:grid;place-items:end center}
 .hallazgo{position:relative}
+.hallazgo .dice + .dice{margin-top:.5rem}
 .corazon-sube{position:absolute;bottom:3rem;color:var(--ribbon);pointer-events:none;animation:subeCorazon 1.8s var(--ease-out) forwards;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 @keyframes subeCorazon{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-220px) scale(1.2);opacity:0}}
 
