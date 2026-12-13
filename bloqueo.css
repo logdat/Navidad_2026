@@ -1,0 +1,112 @@
+/* Taller del viejito pascuero: regalo de Amor bloqueado hasta el 21 de diciembre */
+.mesa.bloqueo{text-align:center}
+.taller{margin:.7rem 0 .4rem}
+.escena-taller{width:100%;height:auto;display:block;overflow:visible}
+
+/* --- viejito pascuero: poses --- */
+.escena-taller .santa-cuerpo{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s var(--ease-out)}
+.escena-taller .cabeza{transform-box:fill-box;transform-origin:50% 88%;transition:transform .45s var(--ease-out)}
+.escena-taller .brazo-d{transform-box:fill-box;transform-origin:8% 12%;transition:transform .45s var(--ease-out)}
+.escena-taller .mano-rasca{transform-box:fill-box;transform-origin:85% 92%;opacity:0;transition:opacity .2s ease}
+.escena-taller .mano-cadera{transition:opacity .2s ease}
+.escena-taller .boca-s{transform-box:fill-box;transform-origin:50% 0;opacity:0}
+.escena-taller .ojos-rie{opacity:0}
+.escena-taller .cejas{transition:transform .3s var(--ease-out)}
+.escena-taller .pompon{transform-box:fill-box;transform-origin:50% 0}
+
+/* busca: se inclina hacia la pila y escarba; los regalos salen volando por encima de su hombro */
+.p-busca .santa-cuerpo{transform:rotate(4deg)}
+.p-busca .brazo-d{animation:escarba .5s ease-in-out infinite alternate}
+.p-busca .pompon{animation:pompon .5s ease-in-out infinite alternate}
+@keyframes escarba{from{transform:rotate(-16deg)}to{transform:rotate(12deg)}}
+@keyframes pompon{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+
+.escena-taller .vuela{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.p-busca .vuela{animation:vuela 1.5s cubic-bezier(.16,1,.3,1) infinite}
+.p-busca .v2{animation-delay:.5s}
+.p-busca .v3{animation-delay:1s}
+@keyframes vuela{
+  0%{opacity:0;transform:translate(0,0) rotate(0)}
+  12%{opacity:1}
+  45%{transform:translate(-50px,-112px) rotate(-120deg)}
+  80%{opacity:1}
+  100%{opacity:0;transform:translate(-150px,-40px) rotate(-260deg)}
+}
+
+/* pregunta: se rasca la cabeza y la inclina, con las cejas arriba */
+.p-pregunta .mano-cadera{opacity:0}
+.p-pregunta .mano-rasca{opacity:1;animation:rasca .3s ease-in-out infinite alternate}
+.p-pregunta .cabeza{transform:rotate(-7deg)}
+.p-pregunta .cejas{transform:translateY(-3px)}
+@keyframes rasca{from{transform:rotate(-8deg)}to{transform:rotate(6deg)}}
+
+/* rie: jo, jo, jo — la panza rebota y cierra los ojos */
+.p-rie .santa-cuerpo{animation:jojo .2s ease-in-out infinite alternate}
+.p-rie .ojos{opacity:0}
+.p-rie .ojos-rie{opacity:1}
+@keyframes jojo{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-2px) scaleY(1.02)}}
+
+/* escucha: mira hacia el duende que habla */
+.p-escucha .cabeza{transform:rotate(4deg)}
+
+/* habla: la boca se mueve bajo el bigote */
+.habla-santa .boca-s{opacity:1;animation:boca .16s ease-in-out infinite alternate}
+@keyframes boca{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+
+/* --- duendes: se asoman detrás de las cajas cuando les toca hablar --- */
+.escena-taller .sube{transform:translateY(34px);transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.escena-taller .duende.asoma .sube{transform:translateY(0)}
+.escena-taller .mueve{transform-box:fill-box;transform-origin:50% 100%}
+.escena-taller .duende .boca{transform-box:fill-box;transform-origin:50% 0;opacity:0}
+.escena-taller .duende.habla .mueve{animation:charla .5s ease-in-out infinite alternate}
+.escena-taller .duende.habla .boca{opacity:1;animation:boca .16s ease-in-out infinite alternate}
+.escena-taller .duende.habla .sonrisa{opacity:0}
+.escena-taller .campanita{transform-box:fill-box;transform-origin:50% 0}
+.escena-taller .duende.habla .campanita{animation:tilin .25s ease-in-out infinite alternate}
+@keyframes charla{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-2px)}}
+@keyframes tilin{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+
+/* --- nieve suave --- */
+.escena-taller .copo{animation:cae 7s linear infinite;opacity:.7}
+.escena-taller .copo:nth-child(2){animation-duration:9s;animation-delay:-3s}
+.escena-taller .copo:nth-child(3){animation-duration:8s;animation-delay:-5s}
+.escena-taller .copo:nth-child(4){animation-duration:10s;animation-delay:-2s}
+.escena-taller .copo:nth-child(5){animation-duration:7.5s;animation-delay:-6s}
+@keyframes cae{from{transform:translate(0,0)}to{transform:translate(-14px,232px)}}
+
+.escena-taller.pausa *{animation-play-state:paused!important}
+
+/* --- globo de diálogo: la punta apunta a quien habla --- */
+.globo{
+  position:relative;display:block;width:100%;margin-top:.75rem;padding:.75rem 1rem 1.55rem;
+  text-align:left;color:var(--ink);background:var(--tag);border:0;border-radius:16px;cursor:pointer;
+  font:500 1rem/1.42 "Fredoka",sans-serif;
+  box-shadow:0 12px 20px -12px rgba(0,0,0,.65);
+}
+.globo::before{
+  content:"";position:absolute;top:-8px;left:var(--x,38%);width:18px;height:18px;
+  background:var(--tag);border-radius:3px;transform:translateX(-50%) rotate(45deg);
+  transition:left .45s cubic-bezier(.16,1,.3,1)
+}
+.globo:focus-visible{outline:3px solid var(--foil);outline-offset:3px}
+.globo .quien{display:block;margin-bottom:.15rem;font:700 1.35rem/1 "Caveat",cursive;color:var(--ribbon-dark)}
+.globo .linea{display:block;min-height:2.84em}
+.globo .seguir{position:absolute;right:.85rem;bottom:.5rem;font-size:.74rem;color:var(--ink-soft)}
+.globo.cambia .quien,.globo.cambia .linea{animation:entraLinea .38s cubic-bezier(.16,1,.3,1)}
+@keyframes entraLinea{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* --- cuándo se abre --- */
+.abre{margin:1rem 0 .2rem;font:700 1.55rem/1.1 "Caveat",cursive;color:var(--foil-soft)}
+.abre b{color:var(--foil)}
+.falta{margin:0;font:500 .95rem/1.3 "Fredoka",sans-serif;color:#d8cfb4;font-variant-numeric:tabular-nums}
+.falta .empezar{margin-top:.6rem}
+
+@media (prefers-reduced-motion: reduce){
+  .escena-taller *,.escena-taller.p-busca .vuela{animation:none!important}
+  .escena-taller .vuela,.escena-taller .copo{display:none}
+  .escena-taller .sube{transition:opacity .3s ease;transform:translateY(0);opacity:.35}
+  .escena-taller .duende.asoma .sube{opacity:1}
+  .escena-taller .santa-cuerpo,.escena-taller .cabeza{transition:none;transform:none!important}
+  .globo.cambia .quien,.globo.cambia .linea{animation:fadeLinea .3s ease}
+  @keyframes fadeLinea{from{opacity:0}to{opacity:1}}
+}
