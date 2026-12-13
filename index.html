@@ -333,6 +333,13 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
     <div class="mesa"></div>
   </section>
 </main>
+<script>
+  // Abrir la página con ?reiniciar borra el progreso guardado en este aparato y la deja como nueva.
+  if (/[?&]reiniciar\b/.test(location.search)) {
+    try { localStorage.clear(); sessionStorage.clear(); } catch {}
+    location.replace(location.pathname);
+  }
+</script>
 <script src="juego.js"></script>
 <script src="mia.js"></script>
 
