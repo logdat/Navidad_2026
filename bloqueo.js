@@ -27,7 +27,7 @@
     { q: "d2", pose: "escucha", t: "Eeeh… Rodolfo se la llevó para jugar." },
     { q: "d1", pose: "escucha", t: "¡Yo lo vi! Ahora está escondido detrás de las galletas de Navidad." },
     { q: "santa", pose: "busca", t: "Ya, ya, tranquilos. Lo encontramos, lo envolvemos de nuevo y queda perfecto." },
-    { q: "santa", pose: "habla", t: "Amor, perdona la demora. Vuelve el lunes 21 y tu regalo te va a estar esperando." }
+    { q: "santa", pose: "habla", t: "Amor, ¿me ayudas? Vuelve el lunes 21 y lo buscamos juntos entre todos estos regalos." }
   ];
 
   const duende = (clase, x, y, gorro) => `
@@ -137,7 +137,7 @@
           <span class="seguir" aria-hidden="true">toca para seguir ›</span>
         </button>
       </div>
-      <p class="abre">Se abre el <b>lunes 21 de diciembre</b></p>
+      <p class="abre">El <b>lunes 21 de diciembre</b> podrás ayudarlo a buscarlo</p>
       <p class="falta"></p>`;
 
     const escena = mesa.querySelector(".escena-taller");
@@ -178,8 +178,8 @@
       const ms = ABRE - ahora();
       if (ms <= 0) {
         clearInterval(cuenta); clearTimeout(reloj);
-        mesa.querySelector(".abre").innerHTML = "¡Ya es <b>21 de diciembre</b>!";
-        falta.innerHTML = `<button class="empezar" type="button">Ver mi regalo</button>`;
+        mesa.querySelector(".abre").innerHTML = "¡Ya es <b>21 de diciembre</b>! El viejito te necesita";
+        falta.innerHTML = `<button class="empezar" type="button">Ayudarlo a buscar</button>`;
         falta.querySelector(".empezar").onclick = alAbrir;
         return;
       }
