@@ -1,0 +1,134 @@
+/* Guardar el regalo, acordarse del otro y el duende que parte a buscarlo (usa las poses de bloqueo.css) */
+.lienzo{position:relative}
+.con-saco .taller{cursor:default}
+.con-saco.conversando .taller{cursor:pointer}
+.con-saco.conversando .dice{display:none}
+.con-saco .pasar{transition:opacity .25s ease}
+.con-saco .pasar.oculto{opacity:0;animation:none}
+
+/* el regalo que se arrastra: 30% del ancho, centrado en (89,-42) del dibujo */
+.arrastra{position:absolute;z-index:1;left:12.8%;top:-40.5%;width:30%;aspect-ratio:1;padding:0;border:0;background:none;
+  cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.arrastra:active{cursor:grabbing}
+.arrastra:focus-visible{outline:3px solid var(--foil);outline-offset:3px;border-radius:12px}
+.arrastra .regalo{display:block;width:100%;height:100%;pointer-events:none;animation:rebota 1.6s ease-in-out infinite}
+.arrastra.vuelve{transition:transform .5s var(--ease-out)}
+.guardando .arrastra .regalo,.conversando .arrastra .regalo{animation:none}
+.guia{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transition:opacity .25s ease}
+.guia path:first-child{animation:avanza 1s linear infinite}
+.moviendo .guia,.conversando .guia{opacity:0}
+@keyframes avanza{to{stroke-dashoffset:-12}}
+
+/* con el regalo en la mano: el brazo derecho queda arriba en todas las poses */
+.escena-taller.carga .brazo-d{transform:rotate(-78deg);animation:none}
+
+/* se queda helado al acordarse */
+.escena-taller .alerta{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.helado .alerta{opacity:1;animation:alerta .5s var(--ease-out)}
+.helado .santa-cuerpo{animation:brincoSusto .45s var(--ease-out)}
+.helado .ojos{transform-box:fill-box;transform-origin:center;transform:scale(1.45)}
+.helado .boca-s{opacity:1;transform:scale(1.2)}
+.helado .mano-rasca{animation:none}
+@keyframes alerta{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.35)}100%{transform:none}}
+@keyframes brincoSusto{0%{transform:none}35%{transform:translateY(-14px) scaleY(1.06)}100%{transform:none}}
+
+/* el saco */
+.costal{transform-box:view-box;transform-origin:75px 160px;transition:transform .3s var(--ease-out)}
+.costal.espera{transform:scale(1.06,.97)}
+.costal.sorpresita{animation:bulto .6s var(--ease-out)}
+@keyframes bulto{0%{transform:none}25%{transform:scale(1.14,.86)}55%{transform:scale(.93,1.09)}100%{transform:none}}
+.escena-taller .chispa .sube{transform:translateY(74px)}
+
+/* corre, Chispa */
+.escena-taller .corredor{opacity:0}
+.partio .corredor{animation:escapa 2.7s linear .5s both}
+.corre .sube{transform:none!important}
+.escena-taller .pierna{transform-box:view-box;transform-origin:0 -16px;animation:pata .17s ease-in-out infinite alternate}
+.escena-taller .pierna.otra{animation-direction:alternate-reverse}
+.escena-taller .linterna{transform-box:view-box;transform-origin:-13px -30px;animation:balancea .34s ease-in-out infinite alternate}
+.partio .santa-cuerpo{animation:jojo .2s ease-in-out infinite alternate}
+@keyframes escapa{
+  0%{opacity:0;transform:translate(248px,136px) scale(.6);animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+  4%{opacity:1}
+  20%{transform:translate(232px,96px) scale(1.1) rotate(-14deg);animation-timing-function:cubic-bezier(.5,0,.8,.5)}
+  36%{transform:translate(206px,212px) scale(1.25);animation-timing-function:ease-out}
+  41%{transform:translate(204px,212px) scale(1.4,1.05);animation-timing-function:ease-out}
+  47%{transform:translate(202px,212px) scale(1.25);animation-timing-function:cubic-bezier(.4,0,.8,.7)}
+  100%{opacity:1;transform:translate(-120px,212px) scale(1.25) rotate(-6deg)}
+}
+@keyframes pata{from{transform:rotate(-34deg)}to{transform:rotate(34deg)}}
+@keyframes balancea{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+
+/* final: Chispa entre las montañas de regalos (busqueda.js mueve todo; aquí solo capas y poses) */
+.monte{position:relative;aspect-ratio:320/280;margin-bottom:.8rem;border-radius:14px;overflow:hidden;background:#0b2b20}
+.monte svg:not(.mini){position:absolute;left:0;top:0;height:100%;max-width:none}
+.monte .actores,.monte .encima{width:100%}
+.monte .mundo,.monte .delante,.monte .lejos,.monte .noche{will-change:transform}
+.monte .lejos{opacity:.24}
+.monte .noche{position:absolute;left:0;top:0;width:200%;height:200%;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(5,24,18,0) 12%,rgba(5,24,18,.5) 34%,rgba(5,24,18,.62) 60%);box-shadow:0 0 0 60vmax rgba(5,24,18,.62)}
+.monte .blanco{position:absolute;inset:0;background:#e8e2d0;pointer-events:none}
+.monte .letrero{position:absolute;left:0;right:0;bottom:0;margin:0;padding:.28rem .5rem .34rem;background:#e8e2d0;color:#0f3b2c;font:600 .84rem/1.2 "Fredoka",sans-serif;text-align:center}
+.monte .letrero.cambia{animation:letreroEntra .4s var(--ease-out)}
+@keyframes letreroEntra{from{opacity:0;transform:translateY(7px)}}
+.chispita .duende .sube{transform:none!important}
+.chispita .pierna{transform-box:view-box;transform-origin:0 -16px}
+.chispita .linterna{transform-box:view-box;transform-origin:-13px -30px;animation:balancea .8s ease-in-out infinite alternate}
+.chispita .cuerpo{transform-box:view-box;transform-origin:0 0}
+.p-corre .pierna,.p-patalea .pierna{animation:pata .15s ease-in-out infinite alternate}
+.p-corre .otra,.p-patalea .otra{animation-direction:alternate-reverse!important}
+.p-salta .pierna{transform:rotate(28deg)}.p-salta .otra{transform:rotate(-34deg)}
+.p-normal .cuerpo,.p-visor .cuerpo{animation:respiraChispa .9s ease-in-out infinite alternate}
+.chispita .libre path{opacity:0}
+.chispita:not(.p-visor):not(.p-alza) .libre .b-normal,.chispita.p-visor .libre .b-visor,.chispita.p-alza .libre .b-alza{opacity:1}
+.p-alza .duende .boca{opacity:1}.p-alza .duende .sonrisa{opacity:0}
+.duende .boca{opacity:0;transform-box:fill-box;transform-origin:50% 0}
+@keyframes respiraChispa{to{transform:scale(1.02,.97)}}
+.promesa{margin:.7rem auto 0;max-width:24ch;font:700 1.5rem/1.12 "Caveat",cursive;color:var(--foil-soft);text-wrap:balance}
+
+@media (prefers-reduced-motion: reduce){
+  .monte *,.arrastra .regalo,.guia path,.costal{animation:none!important}
+}
+
+/* ===== probar la notificación: aviso y chat con Chispa (aviso.js) ===== */
+.probar{display:inline-flex;align-items:center;gap:.5rem;margin-top:.9rem;min-height:2.9rem;padding:.5rem 1.2rem;cursor:pointer;
+  font:600 1rem/1 "Fredoka",sans-serif;color:#fff;background:var(--ribbon);border:0;border-radius:999px;box-shadow:0 6px 12px -6px rgba(0,0,0,.5)}
+.probar:hover{background:#d71a39}
+.probar svg{width:22px;height:22px;transform-origin:50% 10%;animation:tintinea 3s ease-in-out infinite}
+@keyframes tintinea{0%,70%,100%{transform:none}76%,88%{transform:rotate(16deg)}82%,94%{transform:rotate(-16deg)}}
+.probar:focus-visible,.aviso-cel:focus-visible,.chat button:focus-visible{outline:3px solid var(--foil);outline-offset:2px}
+
+.cara-chispa{flex:none;width:44px;height:44px;border-radius:13px;overflow:hidden;background:#e9b949}
+.cara-chispa svg{display:block;width:100%;height:100%}
+.aviso-cel{position:fixed;z-index:30;top:max(.7rem,env(safe-area-inset-top));left:50%;width:min(calc(100% - 1.4rem),380px);
+  display:flex;gap:.7rem;align-items:center;padding:.7rem .8rem;text-align:left;cursor:pointer;border:0;border-radius:20px;
+  color:var(--ink);background:#fbf6ec;box-shadow:0 16px 30px -10px rgba(0,0,0,.65);transform:translateX(-50%);animation:bajaAviso .7s cubic-bezier(.16,1,.3,1)}
+.aviso-txt{flex:1;display:grid;grid-template-columns:1fr auto;gap:.1rem .5rem;font:500 .95rem/1.3 "Fredoka",sans-serif}
+.aviso-txt small{color:var(--ink-soft);font-size:.8rem}
+.aviso-txt>span{grid-column:1/-1}
+@keyframes bajaAviso{from{transform:translate(-50%,-160%)}}
+
+.chat{position:fixed;inset:0;z-index:30;display:grid;place-items:end center;background:rgba(6,34,25,.72);animation:fondo .3s ease}
+.chat-hoja{display:flex;flex-direction:column;width:min(100%,420px);height:min(78svh,560px);overflow:hidden;color:var(--ink);
+  background:#fbf6ec;border-radius:24px 24px 0 0;animation:subeChat .5s cubic-bezier(.16,1,.3,1)}
+@media (min-width:600px){.chat{place-items:center}.chat-hoja{border-radius:24px}}
+@keyframes subeChat{from{transform:translateY(100%)}}
+.chat header{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;color:#f3ead2;background:var(--paper-deep)}
+.chat header>span:nth-child(2){flex:1;display:grid;text-align:left;font:600 1.05rem/1.25 "Fredoka",sans-serif}
+.chat header small{font-weight:400;font-size:.84rem;color:#cfc3a3}
+.chat-cerrar{width:44px;height:44px;padding:10px;color:inherit;background:none;border:0;border-radius:50%;cursor:pointer}
+.chat-cerrar svg{display:block;width:100%}
+.chat-msjs{flex:1;display:flex;flex-direction:column;gap:.45rem;padding:1rem;overflow-y:auto;overscroll-behavior:contain}
+.msj{max-width:80%;margin:0;padding:.6rem .85rem;font:500 1rem/1.35 "Fredoka",sans-serif;text-align:left;border-radius:18px;animation:llegaMsj .35s cubic-bezier(.16,1,.3,1)}
+.msj:first-child{margin-top:auto}
+.msj.chispa{align-self:flex-start;transform-origin:0 100%;background:var(--tag);border-bottom-left-radius:6px}
+.msj.ella{align-self:flex-end;transform-origin:100% 100%;color:#fff;background:#0f6b4f;border-bottom-right-radius:6px}
+@keyframes llegaMsj{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.escribiendo{display:flex;gap:5px;padding:.85rem}
+.escribiendo i{width:8px;height:8px;border-radius:50%;background:var(--ink-soft);animation:puntito .5s ease-in-out infinite alternate}
+.escribiendo i:nth-child(2){animation-delay:.16s}.escribiendo i:nth-child(3){animation-delay:.32s}
+@keyframes puntito{to{transform:translateY(-5px);opacity:.5}}
+.chat-ops{display:flex;flex-wrap:wrap;justify-content:flex-end;align-content:center;gap:.5rem;min-height:4.6rem;padding:.7rem 1rem max(.9rem,env(safe-area-inset-bottom));border-top:1px solid rgba(0,0,0,.1)}
+.chat-ops button{min-height:2.75rem;padding:.4rem 1rem;cursor:pointer;font:600 .98rem/1.1 "Fredoka",sans-serif;color:#0b5a41;background:none;border:2px solid #0f6b4f;border-radius:999px}
+.chat-ops button:hover{color:#fff;background:#0f6b4f}
+@media (prefers-reduced-motion: reduce){.probar svg,.aviso-cel,.chat,.chat *{animation:none!important}}

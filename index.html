@@ -9,10 +9,11 @@
 <meta name="theme-color" content="#0f4d3a">
 <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="juego.css?v=24">
-<link rel="stylesheet" href="hallazgos.css?v=24">
-<link rel="stylesheet" href="mia.css?v=24">
-<link rel="stylesheet" href="bloqueo.css?v=24">
+<link rel="stylesheet" href="juego.css?v=37">
+<link rel="stylesheet" href="hallazgos.css?v=37">
+<link rel="stylesheet" href="mia.css?v=37">
+<link rel="stylesheet" href="bloqueo.css?v=37">
+<link rel="stylesheet" href="saco.css?v=37">
 <style>
 @font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/caveat-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/caveat-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -343,10 +344,13 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
     location.replace(location.pathname + "?nuevo=" + Date.now() + (clave ? "&" + clave[0].slice(1) : "")); // dirección distinta = el celular baja la versión nueva
   }
 </script>
-<script src="bloqueo.js?v=24"></script>
-<script src="hallazgos.js?v=24"></script>
-<script src="juego.js?v=24"></script>
-<script src="mia.js?v=24"></script>
+<script src="bloqueo.js?v=37"></script>
+<script src="saco.js?v=37"></script>
+<script src="busqueda.js?v=37"></script>
+<script src="aviso.js?v=37"></script>
+<script src="hallazgos.js?v=37"></script>
+<script src="juego.js?v=37"></script>
+<script src="mia.js?v=37"></script>
 
 <script>
 (() => {
@@ -355,13 +359,16 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
   const PEOPLE = {
     "15cc26f087c296bd261bd091b94a0bc661de1539eb0309db5de4d684cb4f1583": { para: "Amor", firma: "Mario", juego: true },
     "a43ac99afece09893a3385d24fa883610b592afaec8f4eebf7bd7e764c26ed24": { para: "Mamá", firma: "Tocito" },
-    "d368c2ac7ffd516dbffabad074c106c35074d22950b198d678dfff1f9af5676d": { para: "Familia", firma: "Mía", juego: "mia", corazon: true }
+    "d368c2ac7ffd516dbffabad074c106c35074d22950b198d678dfff1f9af5676d": { para: "Familia", firma: "Mía", juego: "mia", corazon: true },
+    // usuario de prueba: ve el juego de Amor abierto, siempre desde cero, y no avisa al formulario
+    "1747e7fe2661f75d65c2f80e8b638578752f61275a17e38b4395dc26524b9790": { para: "Amor", firma: "Mario", juego: true, prueba: true }
   };
   // hash of "name|password" for each person
   const KEYS = new Set([
     "d056f8a9dd18d79f72574824c999bffab2842ec79d17f3c4640e5c3ae166c336",
     "24a6c1c139ffe07dbe89dfff5b7bb6c804a24e6c5fb68877901e026172e3a868",
-    "327c2d4adba42a87edaa4f997f270d34ced35163d5d326b1a93d8c561946f273"
+    "327c2d4adba42a87edaa4f997f270d34ced35163d5d326b1a93d8c561946f273",
+    "0d54cca565d9ab9591847d45e66ca9b6e9fe3ca47e069fc2310ebaa0639f5a5c"
   ]);
   // Only letters count: case, accents, spaces, dots and autocorrect punctuation are ignored.
   const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
@@ -413,7 +420,7 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
     let ok = false;
     try { ok = KEYS.has(sha256(u + "|" + p)); } catch { ok = false; }
     btn.disabled = false;
-    avisaMario(ok ? "Entró como " + (current ? current.para : "?") : "No adivinó");
+    if (!(ok && current && current.prueba)) avisaMario(ok ? "Entró como " + (current ? current.para : "?") : "No adivinó");
     if (!ok) { fail("Mmm… esa no es. Revisa el nombre y la contraseña."); form.pass.select(); return; }
     msg.textContent = "";
     if (btn.classList.contains("cinta") && !btn.classList.contains("desata")) {
@@ -423,7 +430,7 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
     sessionStorage.setItem("regalo-abierto", "1");
     document.body.classList.add("open");
     if (current && current.juego === "mia" && window.JuegoMia) { window.JuegoMia.start(); return; }
-    if (current && current.juego === true && window.Juego) { window.Juego.start(); return; }
+    if (current && current.juego === true && window.Juego) { window.Juego.start(current.prueba); return; }
     welcome.setAttribute("aria-hidden", "false");
     setTimeout(() => welcome.focus({preventScroll:true}), 1300);
   });

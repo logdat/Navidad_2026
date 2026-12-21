@@ -153,45 +153,6 @@
       <ellipse cx="150" cy="164" rx="130" ry="6" fill="#000" opacity=".25"/>
     </svg>`;
 
-  // Viejito pascuero contento (para guardar el regalo).
-  const SANTA_FELIZ = `
-    <svg class="santa2" viewBox="0 0 150 210" aria-hidden="true">
-      <ellipse cx="75" cy="205" rx="52" ry="5" fill="#000" opacity=".25"/>
-      <g class="salto">
-        <rect x="42" y="170" width="24" height="30" rx="6" fill="#a50f26"/><rect x="84" y="170" width="24" height="30" rx="6" fill="#a50f26"/>
-        <path d="M36 196h32v8H32c-4 0-4-8 4-8zM82 196h32c8 0 8 8 4 8H82z" fill="#1b1b1b"/>
-        <path d="M30 120c0-30 20-48 45-48s45 18 45 48v44c0 10-8 14-18 14H48c-10 0-18-4-18-14z" fill="#c8102e"/>
-        <rect x="69" y="76" width="12" height="102" rx="6" fill="#fbf6ec"/>
-        <rect x="30" y="140" width="90" height="13" fill="#1b1b1b"/><rect x="66" y="138" width="18" height="17" rx="2" fill="none" stroke="#e9b949" stroke-width="3"/>
-        <path d="M34 98c-14-10-20-26-18-40" stroke="#b5142d" stroke-width="15" stroke-linecap="round" fill="none"/>
-        <path d="M116 98c14-10 20-26 18-40" stroke="#b5142d" stroke-width="15" stroke-linecap="round" fill="none"/>
-        <circle cx="16" cy="54" r="9" fill="#1b1b1b"/><circle cx="134" cy="54" r="9" fill="#1b1b1b"/>
-        <circle cx="75" cy="52" r="24" fill="#f3c7a4"/>
-        <path d="M49 54c0 30 12 46 26 46s26-16 26-46c-7 8-15 11-26 11s-19-3-26-11z" fill="#fbf6ec"/>
-        <path d="M64 70q11 9 22 0" stroke="#8f0b20" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <circle cx="75" cy="58" r="5" fill="#e79a86"/>
-        <path d="M63 47q4-4 8 0M79 47q4-4 8 0" stroke="#2a1a0c" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        <path d="M51 38c4-24 20-34 36-32 12 2 22 12 28 28l-9 2c-4-10-9-15-14-17 0 8-2 13-6 19z" fill="#c8102e"/>
-        <rect x="48" y="32" width="56" height="13" rx="6.5" fill="#fbf6ec"/>
-        <circle cx="115" cy="36" r="7" fill="#fbf6ec"/>
-      </g>
-    </svg>`;
-
-  const SACO = `
-    <svg class="saco" viewBox="0 0 150 170" aria-hidden="true">
-      <ellipse cx="75" cy="165" rx="56" ry="5" fill="#000" opacity=".25"/>
-      <path d="M22 160c-12-40 4-80 28-96h50c24 16 40 56 28 96z" fill="#8f5a2a"/>
-      <path d="M40 150c-6-28 2-56 18-74" stroke="#6e4220" stroke-width="3" fill="none" opacity=".6"/>
-      <g class="boca">
-        <ellipse cx="75" cy="62" rx="34" ry="11" fill="#3d2410"/>
-        <path d="M41 62c0-8 15-14 34-14s34 6 34 14" stroke="#a46d36" stroke-width="5" fill="none"/>
-      </g>
-      <g class="amarra">
-        <path d="M58 64h34" stroke="#e9b949" stroke-width="6" stroke-linecap="round"/>
-        <path d="M75 64c-10-14-24-10-18 0M75 64c10-14 24-10 18 0" stroke="#e9b949" stroke-width="4" fill="none" stroke-linecap="round"/>
-      </g>
-    </svg>`;
-
   // ---------- estado ----------
   const nuevo = () => {
     const orden = [...Array(9).keys()];
@@ -215,15 +176,6 @@
   }
 
   // ---------- pantallas ----------
-  function intro() {
-    pinta(`
-      ${ESCENA}
-      <h2>¿Dónde quedó tu regalo?</h2>
-      <p class="dice">El viejito pascuero lo dejó entre tantos regalos que ahora no lo encuentra.</p>
-      <button class="empezar" data-foco type="button">Ayúdalo a buscar</button>`);
-    mesa.querySelector(".empezar").onclick = () => { s.empezado = true; guarda(); busqueda(); };
-  }
-
   function textoCaja(k) {
     const q = s.orden[k];
     if (q >= N) return SORPRESAS[q - N];
@@ -381,103 +333,24 @@
     b.onclick = () => { capa.remove(); s.fase = "guardar"; guarda(); guardar(); };
   }
 
-  function guardar() {
-    pinta(`
-      <h2>¡El viejito pascuero encontró tu regalo!</h2>
-      <p class="dice">Ahora ayúdalo a guardarlo en su saco hasta Navidad.</p>
-      <div class="guardar">
-        <svg class="estrellas-fiesta" viewBox="0 0 340 250" aria-hidden="true">
-          <path d="M40 30l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#e9b949"/>
-          <path d="M300 50l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z" fill="#f4d58a" style="animation-delay:.4s"/>
-          <path d="M180 18l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z" fill="#e9b949" style="animation-delay:.8s"/>
-          <path d="M90 120l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z" fill="#f4d58a" style="animation-delay:1.1s"/>
-        </svg>
-        ${SANTA_FELIZ}
-        ${SACO}
-        <button class="arrastra" type="button" aria-label="Tu regalo. Arrástralo al saco o tócalo para guardarlo">${regalo(4)}</button>
-        <span class="flecha">arrástralo al saco →</span>
-      </div>
-      <button class="accion" data-foco type="button">Guardar en el saco</button>`, "panel");
-    activaArrastre();
-  }
-
-  function activaArrastre() {
-    const zona = mesa.querySelector(".guardar");
-    const g = zona.querySelector(".arrastra");
-    const saco = zona.querySelector(".saco");
-    let ini = null, movio = false;
-
-    const dentroDelSaco = () => {
-      const a = g.getBoundingClientRect(), b = saco.getBoundingClientRect();
-      const cx = a.left + a.width / 2, cy = a.top + a.height / 2;
-      return cx > b.left && cx < b.right && cy > b.top - 20 && cy < b.bottom;
-    };
-
-    g.addEventListener("pointerdown", e => {
-      ini = { x: e.clientX, y: e.clientY }; movio = false;
-      g.setPointerCapture(e.pointerId); g.classList.remove("vuelve");
-    });
-    g.addEventListener("pointermove", e => {
-      if (!ini) return;
-      const dx = e.clientX - ini.x, dy = e.clientY - ini.y;
-      if (Math.abs(dx) + Math.abs(dy) > 6) movio = true;
-      g.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
-      saco.classList.toggle("cerca", dentroDelSaco());
-    });
-    const suelta = () => {
-      if (!ini) return;
-      ini = null;
-      saco.classList.remove("cerca");
-      if (!movio) return;
-      if (dentroDelSaco()) return listo();
-      g.classList.add("vuelve"); g.style.transform = "";
-    };
-    g.addEventListener("pointerup", suelta);
-    g.addEventListener("pointercancel", suelta);
-    g.addEventListener("click", () => { if (!movio) listo(); });
-    mesa.querySelector(".accion").onclick = listo;
-  }
-
-  function listo() {
-    const zona = mesa.querySelector(".guardar");
-    if (!zona || zona.classList.contains("guardado")) return;
-    const g = zona.querySelector(".arrastra"), saco = zona.querySelector(".saco");
-    const a = g.getBoundingClientRect(), b = saco.getBoundingClientRect();
-    const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height * 0.35) - (a.top + a.height / 2);
-    g.classList.add("adentro");
-    g.style.transform = `translate(${dx}px, ${dy}px) scale(.3)`;
-    setTimeout(() => {
-      zona.classList.add("guardado");
-      s.fase = "listo"; guarda();
-      const boton = mesa.querySelector(".accion");
-      mesa.querySelector(".dice").textContent = "¡Guardado! Tu regalo viaja en el saco del viejito pascuero hasta Navidad.";
-      boton.textContent = "¡Listo!";
-      boton.onclick = final;
-      boton.focus({ preventScroll: true });
-    }, 650);
-  }
-
-  function final() {
-    s.fase = "listo"; guarda();
-    pinta(`
-      ${ESCENA.replace('class="busca"', 'class="busca" style="max-height:100px"')}
-      <h2>Tu regalo ya está guardado</h2>
-      <p class="dice">Te espera en el saco del viejito pascuero hasta Navidad. Y ojo: hay otro regalo escondido… muy pronto.</p>
-      <p class="firma-final">Con amor, Mario</p>`, "panel");
-  }
+  // Guardar el regalo, acordarse del otro y el duende que parte a buscarlo: saco.js
+  const pasa = fase => { s.fase = fase; guarda(); };
+  const guardar = () => window.Saco.guardar(mesa, regalo(4), pasa);
 
   window.Juego = {
-    start() {
+    start(prueba = false) {
+      if (prueba) { s = nuevo(); guarda(); }
       raiz = document.getElementById("juego");
       mesa = raiz.querySelector(".mesa");
       raiz.setAttribute("aria-hidden", "false");
       document.body.classList.add("jugando");
-      // Mientras esté bloqueado: el taller del viejito, todavía buscando el regalo.
-      if (window.Bloqueo && window.Bloqueo.activo()) return window.Bloqueo.mostrar(mesa);
-      if (!s.empezado) return intro();
+      // Todo parte en el taller. Mientras esté bloqueado para ella, no pasa de ahí.
+      if (!prueba && window.Bloqueo.activo()) return window.Bloqueo.mostrar(mesa);
+      if (!s.empezado) return window.Bloqueo.mostrar(mesa, () => { s.empezado = true; guarda(); busqueda(); });
       if (s.fase === "sorpresa") { busqueda("¡Ya tienes todas las piezas!", "bien"); return setTimeout(sorpresa, 600); }
       if (s.fase === "guardar") return guardar();
-      if (s.fase === "listo") return final();
+      if (s.fase === "falta") return window.Saco.conversar(mesa, regalo(4), pasa);
+      if (s.fase === "listo") return window.Saco.final(mesa);
       busqueda("¡Volviste! Sigamos armando tu regalo.");
     },
     reiniciar() { s = nuevo(); guarda(); }

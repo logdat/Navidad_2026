@@ -128,3 +128,68 @@
   .nube,.puff{transition:opacity .3s ease}
   @keyframes fadeLinea{from{opacity:0}to{opacity:1}}
 }
+
+/* ===== la historia abierta: buscar presionando, conversar y desbloquear el tiempo ===== */
+.historia,.historia *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.historia .dice{min-height:0}
+.historia .taller{touch-action:none}
+.historia .pasar{min-height:2.9rem;padding:.5rem 1.2rem;font-size:1rem}
+.historia .pasar.si{color:#fff;background:var(--ribbon);border-color:var(--ribbon);animation:invita .8s ease-in-out infinite alternate}
+@keyframes invita{to{transform:scale(1.05)}}
+
+.lanzado{position:absolute;z-index:1;aspect-ratio:1.1;border-radius:3px;pointer-events:none;opacity:0}
+.escarbando .brazo-d,.escarbando .pompon{animation-duration:.16s}
+.escarbando .santa-cuerpo{animation:afana .32s ease-in-out infinite alternate}
+.escarbando .pila{animation:tiritan .13s linear infinite alternate}
+.escena-taller.escarbando .vuela{animation:none}
+@keyframes afana{from{transform:rotate(3deg)}to{transform:rotate(8deg) translateY(3px)}}
+@keyframes tiritan{from{transform:translate(-1.2px,0)}to{transform:translate(1.2px,-1px)}}
+
+.pista{position:absolute;left:50%;top:1rem;width:92px;margin-left:-46px;pointer-events:none;transition:opacity .3s ease}
+.pista svg{display:block;width:100%;overflow:visible}
+.manito{animation:presiona 1.5s ease-in-out infinite}
+.onda-dedo circle{transform-box:fill-box;transform-origin:center;opacity:0;animation:ondaDedo 1.5s ease-out .55s infinite}
+.onda-dedo circle+circle{animation-delay:.8s}
+.ya-empezo .pista{opacity:0}
+@keyframes presiona{0%,100%{transform:translateY(9px)}35%,75%{transform:none}}
+@keyframes ondaDedo{0%{opacity:.9;transform:scale(.5)}70%,100%{opacity:0;transform:scale(1.9)}}
+
+/* bastón de caramelo que se va pintando con lo que lleva buscado */
+.baston{height:16px;margin:.7rem auto .5rem;width:min(82%,260px);border-radius:99px;overflow:hidden;background:rgba(243,234,210,.14);transition:opacity .4s ease}
+.baston i{--p:0;display:block;height:100%;border-radius:99px;clip-path:inset(0 calc(100% - var(--p)*100%) 0 0 round 99px);
+  background:repeating-linear-gradient(115deg,#c8102e 0 11px,#fbf6ec 11px 22px)}
+.buscado .baston{opacity:0}
+
+/* el reloj */
+.destrabe{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;padding:1rem;text-align:center;
+  background:#0a2e22;color:#f3ead2;animation:fondo .5s ease}
+.destrabe-centro{width:min(100%,340px)}
+.reloj-caja{position:relative;width:min(70vw,250px,40vh);margin:0 auto}
+.reloj{display:block;width:100%;overflow:visible;filter:drop-shadow(0 18px 18px rgba(0,0,0,.4))}
+.reloj *{transform-box:view-box}
+.reloj .pendulo{transform-origin:100px 0;animation:bajaReloj 1.1s var(--ease-out) backwards,campanada .5s ease-in-out 4.5s}
+.reloj .aguja{transform-origin:100px 140px;animation:2.6s cubic-bezier(.37,0,.63,1) 1.9s backwards}
+.reloj .hora{animation-name:giraHora}.reloj .minuto{animation-name:giraMinuto}
+.reloj .luz{animation:prendeLuz .4s var(--ease-out) backwards;transform-box:fill-box;transform-origin:center}
+.reloj .trozo{fill:#cfe6ee;stroke:#fff;stroke-width:2;opacity:0;transform-origin:100px 140px;animation:rompeHielo 2.1s linear}
+.estallido i{position:absolute;left:50%;top:58%;width:14px;height:14px;margin:-7px;opacity:0;background:var(--foil-soft);
+  clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);animation:estalla 1.2s var(--ease-out) 4.5s backwards}
+.estallido i:nth-child(3n){background:#fbf6ec}
+.destrabe-texto{margin-top:1.2rem;animation:entra .7s var(--ease-out) 4.65s backwards}
+.destrabe-texto h3{margin:0 0 .4rem;font:700 clamp(2.1rem,10vw,2.6rem)/1 "Caveat",cursive;color:var(--foil-soft);text-wrap:balance}
+.destrabe-texto p{margin:0 auto;max-width:28ch;font-size:1.02rem;line-height:1.45;color:#e9dfc4;text-wrap:balance}
+@keyframes bajaReloj{0%{transform:translateY(-110vh)}55%{transform:rotate(9deg)}78%{transform:rotate(-5deg)}100%{transform:none}}
+@keyframes giraHora{from{transform:rotate(-345deg)}} /* parte a las 12:30 */
+@keyframes giraMinuto{from{transform:rotate(-1980deg)}}
+@keyframes prendeLuz{0%{opacity:0;transform:scale(0)}60%{transform:scale(1.7)}100%{opacity:1;transform:none}}
+@keyframes rompeHielo{0%,58%{opacity:.86;transform:none}62%{opacity:.86;transform:translate(3px,-2px)}66%{opacity:.86;transform:translate(-3px,2px)}70%{opacity:.86;transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--g))}}
+@keyframes campanada{0%,100%{transform:none}20%{transform:rotate(-7deg) scale(1.05)}50%{transform:rotate(6deg) scale(1.05)}78%{transform:rotate(-3deg)}}
+@keyframes estalla{0%{opacity:0;transform:scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(180deg)}}
+.destrabe.sale{background:rgba(10,46,34,0);pointer-events:none;transition:background-color .6s ease .1s}
+.destrabe.sale .reloj-caja{transform:scale(5);opacity:0;transition:transform .7s cubic-bezier(.5,0,.8,.4),opacity .55s ease .12s}
+.destrabe.sale .destrabe-texto{opacity:0;transition:opacity .2s ease;animation:none}
+
+@media (prefers-reduced-motion: reduce){
+  .destrabe,.destrabe *,.pista *,.historia .pasar.si{animation:none!important}
+  .destrabe.sale .reloj-caja{transform:none}
+}
