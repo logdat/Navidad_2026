@@ -35,7 +35,7 @@ body.open.jugando .scene{opacity:0;transition:opacity .8s ease .9s}
 @keyframes vuela1{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}70%{opacity:1;transform:translate(-95px,-20px) rotate(-200deg)}100%{opacity:0;transform:translate(-120px,40px) rotate(-260deg)}}
 @keyframes vuela2{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}70%{opacity:1;transform:translate(90px,-28px) rotate(220deg)}100%{opacity:0;transform:translate(118px,40px) rotate(280deg)}}
 @keyframes vuela3{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}70%{opacity:1;transform:translate(-40px,-55px) rotate(-140deg)}100%{opacity:0;transform:translate(-60px,30px) rotate(-200deg)}}
-.mesa.buscando .busca{max-height:84px}
+.mesa.buscando .busca{max-height:108px}
 
 .empezar,.accion{
   display:flex;text-decoration:none;align-items:center;justify-content:center;gap:.5rem;
@@ -69,9 +69,9 @@ body.open.jugando .scene{opacity:0;transition:opacity .8s ease .9s}
   transition:background-color .2s ease, transform .2s ease;
 }
 .caja:hover{background:rgba(255,255,255,.08)}
-.caja svg{width:72%;height:auto;overflow:visible;transition:transform .35s var(--ease-out), opacity .35s ease}
+.caja > svg{width:72%;height:auto;overflow:visible;transition:transform .35s var(--ease-out), opacity .35s ease}
 .caja .tapa{transform-box:view-box;transform-origin:50px 30px;transition:transform .5s var(--ease-out)}
-.caja.sacude svg{animation:sacude .4s ease}
+.caja.sacude > svg{animation:sacude .4s ease}
 @keyframes sacude{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 .caja .que{
   position:absolute;inset:.35rem;display:grid;place-items:center;text-align:center;
@@ -80,7 +80,7 @@ body.open.jugando .scene{opacity:0;transition:opacity .8s ease .9s}
 }
 .caja.abierta{cursor:default}
 .caja.abierta .tapa{transform:translate(18px,-46px) rotate(28deg)}
-.caja.abierta svg{opacity:.18;transform:translateY(6px)}
+.caja.abierta > svg{opacity:.18;transform:translateY(6px)}
 .caja.abierta .que{opacity:1;transform:none}
 .caja.premio.abierta{background:rgba(233,185,73,.16)}
 .caja.premio .que{color:var(--foil-soft);font-size:1.25rem}
@@ -139,23 +139,6 @@ body.jugando .welcome{display:none}
 
 .armado{display:grid;grid-template-columns:86px 1fr;gap:.7rem;align-items:center;margin-top:.8rem;padding:.6rem;border-radius:14px;background:rgba(0,0,0,.18)}
 .armado .regalo{width:86px;height:86px}
-.piezas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.3rem .5rem;font-size:.86rem}
-.piezas li{display:flex;align-items:center;gap:.35rem;color:#9f9580}
-.piezas li::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #9f9580;flex:none}
-.piezas li .txt{position:relative;letter-spacing:.04em}
-.piezas li.ok{color:var(--foil-soft)}
-.piezas li.ok::before{background:var(--foil);border-color:var(--foil)}
-.piezas li.ok .txt{letter-spacing:0;color:#cdbf98}
-.piezas li.ok .txt::after{ /* la tachadura */
-  content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;border-radius:2px;
-  background:var(--ribbon);transform-origin:left center;transform:scaleX(1)
-}
-.piezas li.nueva .txt{animation:aparecePieza .45s var(--ease-out)}
-.piezas li.nueva .txt::after{animation:tacha .5s var(--ease-out) .55s both}
-.piezas li.nueva::before{animation:salta .45s var(--ease-out) .55s both}
-@keyframes aparecePieza{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes tacha{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion: reduce){ .piezas li.nueva .txt,.piezas li.nueva .txt::after,.piezas li.nueva::before{animation:none} }
 
 .regalo .p{opacity:0;transform-box:view-box;transform-origin:50px 60px;transition:opacity .4s ease, transform .55s var(--ease-out)}
 .regalo .p.on{opacity:1}
@@ -225,5 +208,4 @@ body.jugando .welcome{display:none}
 .misterio .brillo{transform-box:fill-box;transform-origin:center;animation:titila 1.4s ease-in-out infinite}
 .misterio .b2{animation-delay:.6s}
 .sorpresa .misterio.grande{width:150px;height:150px;margin:-4.5rem auto .2rem;display:block;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4));animation:rebota 1.6s ease-in-out infinite}
-.piezas li:last-child{grid-column:1 / -1}
 @media (prefers-reduced-motion: reduce){ .misterio .brillo,.misterio.nueva,.sorpresa .misterio.grande{animation:none!important} }

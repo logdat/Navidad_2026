@@ -23,6 +23,9 @@
     "un cascabel perdido"
   ];
 
+  const TRAVESURAS = ["calcetin", "carbon", "galleta", "cascabel"]; // dibujo de cada sorpresa (hallazgos.js)
+  const dibujo = q => q < N ? null : TRAVESURAS[q - N];
+
   const COLORES = [
     ["#c8102e", "#e9b949"], ["#e9b949", "#c8102e"], ["#f3ead2", "#0f4d3a"],
     ["#2f6fb0", "#f3ead2"], ["#c8102e", "#f3ead2"], ["#8a5cc2", "#e9b949"],
@@ -91,28 +94,49 @@
         <rect x="22" y="34" width="56" height="50" rx="8"/>
         <rect x="18" y="26" width="64" height="14" rx="6"/>
       </g>
-      <text x="50" y="72" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="40" fill="#e9b949">?</text>
+      ${clase.includes("chico") ? "" : `<text x="50" y="72" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="40" fill="#e9b949">?</text>`}
       <path d="M80 20l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z" fill="#f4d58a" class="brillo"/>
       <path d="M16 68l1.5 3.5 3.5.4-2.7 2.4.8 3.5-3.1-1.8-3.1 1.8.8-3.5-2.7-2.4 3.5-.4z" fill="#f4d58a" class="brillo b2"/>
     </svg>`;
   };
 
-  const corazon = gastada => `<svg viewBox="0 0 24 24" class="${gastada ? "gastada" : ""}" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" fill="#e9b949"/></svg>`;
+  // Cada intento es un corazón en dos mitades, para que se pueda partir.
+  const corazon = gastada => `<svg viewBox="0 0 24 24" class="${gastada ? "gastada" : ""}" aria-hidden="true">
+    <path class="hueco" d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/>
+    <path class="mitad mi" d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.5 1.1 5 3L10 11l3.5 3.5-3 3.5z"/>
+    <path class="mitad md" d="M12 7.5c1.5-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21l-1.5-3 3-3.5L10 11z"/></svg>`;
+
+  // Guirnalda: una esfera por cosa que falta; al encontrarla se enciende con su dibujo.
+  const ESFERAS = [[23, 17, "#0f6b4f"], [69, 27, "#2f6fb0"], [115, 30, "#a50f26"], [161, 27, "#6a45a3"], [207, 17, "#c48a14"]];
+  const guirnalda = (n, nueva = -1) => `
+    <svg class="guirnalda" viewBox="0 0 230 78" role="img" aria-label="Llevas ${n} de ${N}${n ? ": " + PIEZAS.slice(0, n).map(p => p.nombre).join(", ") : ""}">
+      <path d="M0 6Q115 54 230 6" fill="none" stroke="#6f8f7f" stroke-width="2.5"/>
+      ${ESFERAS.map(([x, y, c], i) => `
+      <g class="esfera${i < n ? " on" : i === n ? " sigue" : ""}${i === nueva ? " nueva" : ""}" style="--c:${c};transform-origin:${x}px ${y}px">
+        <circle class="luz" cx="${x}" cy="${y + 25}" r="24"/>
+        <rect class="tapita" x="${x - 4}" y="${y}" width="8" height="8" rx="2"/><circle class="bola" cx="${x}" cy="${y + 25}" r="18"/>
+        ${i < n ? window.Hallazgos.mini(PIEZAS[i].id).replace("<svg ", `<svg x="${x - 14}" y="${y + 11}" width="28" height="28" `) : ""}
+      </g>`).join("")}
+    </svg>`;
 
   const ESCENA = `
     <svg class="busca" viewBox="0 0 300 170" aria-hidden="true">
       <g class="torso">
         <path d="M108 120c0-34 18-52 42-52s42 18 42 52z" fill="#c8102e"/>
-        <path d="M110 92c-16-10-26-26-28-40" stroke="#b5142d" stroke-width="16" stroke-linecap="round" fill="none"/>
-        <path d="M190 92c16-10 26-26 28-40" stroke="#b5142d" stroke-width="16" stroke-linecap="round" fill="none"/>
-        <circle cx="82" cy="50" r="9" fill="#1b1b1b"/><circle cx="218" cy="50" r="9" fill="#1b1b1b"/>
-        <circle cx="150" cy="58" r="24" fill="#f3c7a4"/>
-        <path d="M124 60c0 30 12 46 26 46s26-16 26-46c-7 8-15 11-26 11s-19-3-26-11z" fill="#fbf6ec"/>
-        <circle cx="150" cy="63" r="5" fill="#e79a86"/>
-        <ellipse cx="141" cy="54" rx="2.6" ry="3.2" fill="#2a1a0c"/><ellipse cx="159" cy="54" rx="2.6" ry="3.2" fill="#2a1a0c"/>
-        <path d="M126 44c4-24 20-34 36-32 12 2 22 12 28 28l-9 2c-4-10-9-15-14-17 0 8-2 13-6 19z" fill="#c8102e"/>
-        <rect x="123" y="38" width="56" height="13" rx="6.5" fill="#fbf6ec"/>
-        <circle cx="190" cy="42" r="7" fill="#fbf6ec"/>
+        <g class="brazo bi"><path d="M110 92c-16-10-26-26-28-40" stroke="#b5142d" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="82" cy="50" r="9" fill="#1b1b1b"/></g>
+        <g class="brazo bd"><path d="M190 92c16-10 26-26 28-40" stroke="#b5142d" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="218" cy="50" r="9" fill="#1b1b1b"/></g>
+        <g class="cara">
+          <circle cx="150" cy="58" r="24" fill="#f3c7a4"/>
+          <path d="M124 60c0 30 12 46 26 46s26-16 26-46c-7 8-15 11-26 11s-19-3-26-11z" fill="#fbf6ec"/>
+          <path class="boca-feliz" d="M139 74q11 14 22 0z" fill="#8f0b20"/><ellipse class="boca-ups" cx="150" cy="79" rx="4.5" ry="5.5" fill="#8f0b20"/>
+          <circle cx="150" cy="63" r="5" fill="#e79a86"/>
+          <g class="ojos-s"><ellipse cx="141" cy="54" rx="2.6" ry="3.2" fill="#2a1a0c"/><ellipse cx="159" cy="54" rx="2.6" ry="3.2" fill="#2a1a0c"/></g>
+          <path class="ojos-feliz" d="M137 56q4-5 8 0M155 56q4-5 8 0" stroke="#2a1a0c" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <g class="gorro">
+            <path d="M126 44c4-24 20-34 36-32 12 2 22 12 28 28l-9 2c-4-10-9-15-14-17 0 8-2 13-6 19z" fill="#c8102e"/>
+            <rect x="123" y="38" width="56" height="13" rx="6.5" fill="#fbf6ec"/><circle cx="190" cy="42" r="7" fill="#fbf6ec"/>
+          </g>
+        </g>
       </g>
       <g class="vuela v1"><rect x="140" y="100" width="22" height="18" rx="2" fill="#e9b949"/><rect x="149" y="100" width="4" height="18" fill="#c8102e"/></g>
       <g class="vuela v2"><rect x="146" y="100" width="20" height="20" rx="2" fill="#2f6fb0"/><rect x="154" y="100" width="4" height="20" fill="#f3ead2"/></g>
@@ -208,12 +232,18 @@
     return "¡" + n[0].toUpperCase() + n.slice(1) + "!";
   }
 
+  // Qué dibujo le toca a la caja k ya abierta.
+  function dibujoCaja(k) {
+    const i = s.abiertas.filter(x => s.orden[x] < N).indexOf(k);
+    return dibujo(s.orden[k]) || PIEZAS[i].id;
+  }
+
   function busqueda(aviso, tono = "") {
     const cajas = s.orden.map((q, k) => {
       const abierta = s.abiertas.includes(k);
       const premio = q < N;
       return `<button class="caja${abierta ? " abierta" : ""}${premio ? " premio" : ""}${conAyuda() && premio ? " ayuda" : ""}" type="button" data-k="${k}"
-        aria-label="${abierta ? textoCaja(k) : "Regalo " + (k + 1) + ", sin abrir"}">${caja(COLORES[k])}<span class="que">${abierta ? textoCaja(k) : ""}</span></button>`;
+        aria-label="${abierta ? textoCaja(k) : "Regalo " + (k + 1) + ", sin abrir"}">${caja(COLORES[k])}<span class="que">${abierta ? window.Hallazgos.mini(dibujoCaja(k)) : ""}</span></button>`;
     }).join("");
     const vidas = Array.from({ length: INTENTOS }, (_, i) => corazon(i < s.fallos)).join("");
     pinta(`
@@ -224,15 +254,12 @@
       <div class="monton">${cajas}</div>
       <div class="armado">
         <div class="bandeja">${regalo(Math.min(s.piezas, 4))}${s.piezas >= N ? misterio("chico") : ""}</div>
-        <ul class="piezas" aria-label="Lo que llevas encontrado">${PIEZAS.map((p, i) => item(p, i < s.piezas)).join("")}</ul>
+        ${guirnalda(s.piezas)}
       </div>`, "buscando");
+    ocupado = false;
+    ultimoCorazon();
     mesa.querySelectorAll(".caja").forEach(b => b.onclick = () => abre(+b.dataset.k, b));
   }
-
-  // Cada pieza de la lista: escondida ("???") hasta encontrarla; entonces aparece su nombre y se tacha.
-  const item = (p, ok, nueva = false) => ok
-    ? `<li class="ok${nueva ? " nueva" : ""}"><span class="txt">${p.nombre[0].toUpperCase() + p.nombre.slice(1)}</span></li>`
-    : `<li><span class="txt">???</span></li>`;
 
   function avisa(texto, tono) {
     const a = mesa.querySelector(".aviso");
@@ -241,40 +268,88 @@
     void a.offsetWidth; a.classList.add("salta");
   }
 
+  // El viejito reacciona: "mira" (se asoma a la caja), "celebra" o "ups".
+  let relojSanta;
+  function santa(gesto, ms) {
+    const v = mesa.querySelector(".busca");
+    clearTimeout(relojSanta);
+    v.classList.remove("mira", "celebra", "ups");
+    void v.getBoundingClientRect();
+    if (!gesto) return;
+    v.classList.add(gesto);
+    if (ms) relojSanta = setTimeout(() => v.classList.remove(gesto), ms);
+  }
+
+  // Cuando queda un solo intento, ese corazón late asustado.
+  function ultimoCorazon() {
+    mesa.querySelectorAll(".vidas svg").forEach((v, i) => v.classList.toggle("ultima", quedan() === 1 && i === INTENTOS - 1));
+  }
+
+  function rompeCorazon() {
+    const vidas = [...mesa.querySelectorAll(".vidas svg")];
+    vidas.forEach((v, i) => {
+      if (i === s.fallos - 1) {
+        v.classList.remove("ultima"); v.classList.add("gastada", "rompe");
+        setTimeout(() => v.classList.remove("rompe"), 1600);
+      } else if (i >= s.fallos) {
+        v.classList.add("susto");
+        setTimeout(() => { v.classList.remove("susto"); ultimoCorazon(); }, 1500);
+      }
+    });
+    mesa.querySelector(".vidas").setAttribute("aria-label", `Te quedan ${quedan()} intentos`);
+  }
+
   let ocupado = false;
   function abre(k, boton) {
     if (ocupado || s.abiertas.includes(k)) return;
     ocupado = true;
+    const v = mesa.querySelector(".busca"), lado = k % 3 - 1;
+    v.style.setProperty("--lado", lado * 18 + "px"); v.style.setProperty("--giro", lado * 10 + "deg");
+    santa("mira");
     boton.classList.add("sacude");
     setTimeout(() => {
-      ocupado = false;
-      s.abiertas.push(k);
-      boton.classList.remove("sacude"); boton.classList.add("abierta");
-      boton.querySelector(".que").textContent = textoCaja(k);
-      boton.setAttribute("aria-label", textoCaja(k));
-
-      if (s.orden[k] < N) {
-        const i = s.piezas++;
-        guarda();
-        if (i < 4) mesa.querySelector(".armado .regalo").outerHTML = regalo(s.piezas, i);
-        else mesa.querySelector(".bandeja").insertAdjacentHTML("beforeend", misterio("chico nueva"));
-        mesa.querySelectorAll(".piezas li")[i].outerHTML = item(PIEZAS[i], true, true);
-        avisa(PIEZAS[i].aviso, "bien");
-        if (s.piezas === N) { s.fase = "sorpresa"; guarda(); setTimeout(sorpresa, 1200); }
-        return;
-      }
-
-      s.fallos++;
+      boton.classList.remove("sacude");
+      const premio = s.orden[k] < N;
+      s.abiertas.push(k); // se guarda antes del show, por si cierra la página a la mitad
+      if (premio) { s.piezas++; if (s.piezas === N) s.fase = "sorpresa"; } else s.fallos++;
       guarda();
-      mesa.querySelectorAll(".vidas svg").forEach((v, i) => v.classList.toggle("gastada", i < s.fallos));
-      const que = SORPRESAS[s.orden[k] - N];
-      if (quedan() > 0) {
-        avisa(`¡Ups! Era ${que}. Te ${quedan() === 1 ? "queda 1 intento" : "quedan " + quedan() + " intentos"}: escoge con cuidado.`, "mal");
-      } else {
-        avisa(`¡Era ${que}! Se acabaron los intentos… pero el viejito pascuero te da una ayudita: mira los que brillan.`, "mal");
-        s.orden.forEach((q, kk) => { if (q < N) mesa.querySelector(`.caja[data-k="${kk}"]`).classList.add("ayuda"); });
-      }
-    }, 380);
+      window.Hallazgos.escena({
+        id: dibujoCaja(k), premio, caja: caja(COLORES[k]),
+        destino: mesa.querySelector(".bandeja"),
+        alTerminar: () => resultado(k, boton, premio)
+      });
+    }, 450);
+  }
+
+  function resultado(k, boton, premio) {
+    // En pantallas chicas: subir para que se vean el viejito y los corazones.
+    const arriba = mesa.querySelector(".busca");
+    if (arriba.getBoundingClientRect().top < 0) arriba.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    boton.classList.add("abierta");
+    boton.querySelector(".que").innerHTML = window.Hallazgos.mini(dibujoCaja(k));
+    boton.setAttribute("aria-label", textoCaja(k));
+
+    if (premio) {
+      const i = s.piezas - 1;
+      if (i < 4) mesa.querySelector(".armado .regalo").outerHTML = regalo(s.piezas, i);
+      else mesa.querySelector(".bandeja").insertAdjacentHTML("beforeend", misterio("chico nueva"));
+      mesa.querySelector(".guirnalda").outerHTML = guirnalda(s.piezas, i);
+      santa("celebra", 1900);
+      avisa(PIEZAS[i].aviso, "bien");
+      if (s.piezas === N) setTimeout(sorpresa, 1900); else ocupado = false;
+      return;
+    }
+
+    ocupado = false;
+    rompeCorazon();
+    santa("ups", 1750);
+    const que = SORPRESAS[s.orden[k] - N];
+    if (quedan() > 0) {
+      avisa(`¡Ups! Era ${que}. Te ${quedan() === 1 ? "queda 1 intento" : "quedan " + quedan() + " intentos"}: escoge con cuidado.`, "mal");
+    } else {
+      avisa(`¡Era ${que}! Se acabaron los intentos… pero el viejito pascuero te da una ayudita: mira los que brillan.`, "mal");
+      s.orden.forEach((q, kk) => { if (q < N) mesa.querySelector(`.caja[data-k="${kk}"]`).classList.add("ayuda"); });
+    }
   }
 
   function chispas() {

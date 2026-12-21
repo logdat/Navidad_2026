@@ -1,0 +1,178 @@
+/* Lo que sale de cada regalo, en grande. Los dibujos quietos (.mini) muestran el estado final. */
+.solo-escena{display:none}
+.escenario .solo-escena{display:inline}
+
+.escenario{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;cursor:pointer;
+  background:rgba(6,34,25,.94);animation:fondo .25s ease;-webkit-tap-highlight-color:transparent}
+.tarima{position:relative;width:min(86vw,340px);height:min(78vh,500px)}
+.cajota{position:absolute;left:50%;bottom:0;width:170px;margin-left:-85px;transform-origin:50% 100%;animation:cajotaEntra .55s var(--ease-out)}
+.cajota svg{display:block;width:100%;overflow:visible}
+.cajota .tapa{transform-box:view-box;transform-origin:50px 30px;transform:translate(74px,-30px) rotate(118deg);opacity:0;animation:tapaVuela .8s cubic-bezier(.2,.8,.3,1) .4s backwards}
+.sube{position:absolute;left:50%;top:0;width:250px;height:250px;margin-left:-125px;animation:sale .75s var(--ease-out) .48s backwards}
+.sube svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.rayo{position:absolute;left:50%;bottom:112px;width:330px;height:min(64vh,400px);margin-left:-165px;transform-origin:50% 100%;
+  clip-path:polygon(0 0,100% 0,66% 100%,34% 100%);background:linear-gradient(0deg,rgba(244,213,138,.62),rgba(244,213,138,0));animation:rayo .7s var(--ease-out) .42s backwards}
+.travesura .rayo{background:linear-gradient(0deg,rgba(243,234,210,.4),rgba(243,234,210,0))}
+.polvo i{position:absolute;left:50%;bottom:130px;width:9px;height:9px;margin-left:-4px;border-radius:2px;background:var(--foil-soft);opacity:0;animation:polvo 1.1s var(--ease-out) calc(.5s + var(--d)) backwards}
+.polvo i:nth-child(3n){background:var(--ribbon)}.polvo i:nth-child(3n+1){background:#f3ead2}
+
+@keyframes cajotaEntra{0%{transform:translateY(60px) scale(.5)}45%{transform:scale(1.06,.94) rotate(-4deg)}70%{transform:scale(.98,1.04) rotate(4deg)}100%{transform:none}}
+@keyframes tapaVuela{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(74px,-30px) rotate(118deg)}}
+@keyframes sale{0%{opacity:0;transform:translateY(270px) scale(.15)}25%{opacity:1}100%{transform:none}}
+@keyframes rayo{from{opacity:0;transform:scaleY(.1)}to{opacity:1;transform:none}}
+@keyframes polvo{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(400deg)}}
+
+/* salida: las piezas vuelan al regalo; las travesuras se caen */
+.escenario.cierra{background:rgba(6,34,25,0);pointer-events:none;transition:background-color .45s ease}
+.cierra .cajota,.cierra .rayo,.cierra .polvo{opacity:0;transition:opacity .2s ease}
+.premio.cierra .sube{animation:vuelaAlRegalo .48s cubic-bezier(.5,0,.6,1) forwards}
+.travesura.cierra .sube{animation:seCae .42s cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes vuelaAlRegalo{to{transform:translate(var(--fx,0),var(--fy,200px)) scale(.22);opacity:.6}}
+@keyframes seCae{to{transform:translateY(90vh) rotate(38deg)}}
+
+/* --- cada cosa con su gracia (solo en grande) --- */
+.cosa *{transform-box:view-box}
+.cosa .solapa.si{transform-origin:26px 54px;animation:solapaI .5s var(--ease-out) 1s backwards}
+.cosa .solapa.sd{transform-origin:94px 54px;animation:solapaD .5s var(--ease-out) 1.1s backwards}
+@keyframes solapaI{from{transform:rotate(38deg) scaleX(.7)}}
+@keyframes solapaD{from{transform:rotate(-38deg) scaleX(.7)}}
+.cosa .polilla{animation:polilla 1.6s ease-in-out 1.25s both}
+.cosa .ala{transform-origin:60px 32px;animation:aletea .12s ease-in-out infinite alternate}
+@keyframes polilla{0%{opacity:0;transform:translateY(40px) scale(.4)}15%{opacity:1}40%{transform:translate(-22px,-4px) rotate(-14deg)}70%{transform:translate(20px,-26px) rotate(16deg)}100%{opacity:1;transform:translate(-8px,-44px)}}
+@keyframes aletea{to{transform:scaleX(.45)}}
+
+.cosa .hoja-papel{transform-origin:60px 28px;animation:desenrolla 1s var(--ease-out) 1.05s backwards}
+.cosa .rollo{transform-origin:60px 24px;animation:rueda .16s ease-in-out 1.05s 6 alternate}
+@keyframes desenrolla{from{transform:scaleY(0)}}
+@keyframes rueda{to{transform:translateY(-3px) rotate(1.5deg)}}
+
+.cosa .trazo{stroke-dasharray:1;animation:dibuja .85s cubic-bezier(.5,0,.2,1) .95s backwards}
+.cosa .t2{animation-delay:1.6s;animation-duration:.45s}
+.cosa .nudo{transform-origin:60px 58px;animation:nudo .4s var(--ease-out) 1.55s backwards}
+@keyframes dibuja{from{stroke-dashoffset:1;opacity:0}5%{opacity:1}}
+@keyframes nudo{from{transform:scale(0)}}
+
+.cosa .cuelga{transform-origin:60px 2px;animation:cuelga 2.2s ease-in-out .9s}
+.cosa .amor{animation:escribe .8s ease-out 1.15s backwards}
+.cosa .corazoncito{transform-origin:60px 83px;animation:latido .5s ease-in-out 1.8s infinite alternate}
+@keyframes cuelga{0%{transform:rotate(16deg)}25%{transform:rotate(-12deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}100%{transform:none}}
+@keyframes escribe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+@keyframes latido{to{transform:scale(1.35)}}
+
+.cosa .sombra{transform-origin:60px 96px;animation:asoma 1s ease-in-out .9s infinite alternate}
+.cosa .destello{transform-box:fill-box;transform-origin:center;animation:titila .9s ease-in-out infinite}
+.cosa .d2{animation-delay:.3s}.cosa .d3{animation-delay:.6s}
+@keyframes asoma{to{transform:scale(1.05,.96) rotate(2deg)}}
+
+.cosa.c-calcetin .bicho{transform-origin:62px 104px;animation:brinquito .42s ease-in-out 1.1s 4 alternate}
+.cosa.c-calcetin .pupilas{animation:buscaPar 1.6s ease-in-out 1.1s infinite}
+.cosa .lagrima{animation:lagrima .9s ease-in 2.1s infinite backwards}
+@keyframes brinquito{to{transform:translateY(-9px) rotate(-7deg)}}
+@keyframes buscaPar{0%,100%{transform:none}20%,40%{transform:translateX(-3px)}60%,85%{transform:translateX(3px)}}
+@keyframes lagrima{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:none}100%{opacity:0;transform:translateY(44px)}}
+
+.e-carbon .sube{animation:cae .62s cubic-bezier(.5,0,.9,.5) .48s backwards}
+.e-carbon .tarima{animation:tiembla .3s linear 1.1s}
+.cosa.c-carbon .bicho{transform-origin:62px 104px;animation:aplasta .5s var(--ease-out) 1.08s}
+.cosa.c-carbon .ojos{transform-origin:62px 64px;animation:pestanea 1s linear 1.5s infinite}
+.cosa .hollin circle{transform-box:fill-box;transform-origin:center;animation:hollin 1s var(--ease-out) 1.08s both}
+.cosa .h1,.cosa .h3{--hx:-34px}.cosa .h2,.cosa .h4{--hx:34px}
+@keyframes cae{0%{opacity:1;transform:translateY(-70vh) rotate(-30deg)}100%{transform:none}}
+@keyframes tiembla{0%,100%{transform:none}25%{transform:translate(-6px,4px)}50%{transform:translate(6px,-3px)}75%{transform:translate(-3px,2px)}}
+@keyframes aplasta{0%{transform:scale(1.22,.72)}45%{transform:scale(.94,1.08)}100%{transform:none}}
+@keyframes pestanea{0%,42%,58%,100%{transform:none}50%{transform:scaleY(.08)}}
+@keyframes hollin{0%{opacity:0;transform:scale(.3)}20%{opacity:.75}100%{opacity:0;transform:translate(var(--hx),-26px) scale(2.1)}}
+
+.cosa .g-entera{animation:hasta 1.7s step-end forwards}
+.cosa .g-uno{opacity:0;animation:entre 2.5s step-end forwards}
+.cosa .g-dos{animation:desde 2.5s step-end}
+.cosa .rodolfo{animation:rodolfo 2.5s ease-in-out 1s both}
+.cosa .migas circle{opacity:0;animation:miga .6s ease-in 1.7s,miga .6s ease-in 2.5s}
+.cosa .m1{--mx:16px}.cosa .m2{--mx:26px}.cosa .m3{--mx:-12px}.cosa .m4{--mx:6px}
+@keyframes hasta{0%{opacity:1}100%{opacity:0}}
+@keyframes entre{0%{opacity:0}68%{opacity:1}100%{opacity:0}}
+@keyframes desde{0%{opacity:0}100%{opacity:1}}
+@keyframes rodolfo{0%{transform:translateX(120px)}20%{transform:translateX(26px)}28%{transform:translate(-12px,4px) rotate(-10deg)}40%{transform:translateX(16px)}52%{transform:translateX(14px)}60%{transform:translate(-22px,12px) rotate(-12deg)}72%,82%{transform:translateX(18px) rotate(5deg)}100%{transform:translateX(130px)}}
+@keyframes miga{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--mx),58px)}}
+
+.cosa .campana{transform-origin:60px 14px;animation:repica .34s ease-in-out 1.05s infinite alternate}
+.cosa .ondas path{animation:onda .68s ease-out 1.05s infinite both}
+.cosa .ondas .o2{animation-delay:1.22s}
+@keyframes repica{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+@keyframes onda{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+
+/* --- el dibujo chico dentro de la caja abierta --- */
+.caja .que .mini{width:68%;height:auto;overflow:visible}
+
+/* --- el viejito reacciona --- */
+.busca{scroll-margin-top:44px}
+.busca .torso{transition:transform .35s var(--ease-out)}
+.busca .cara,.busca .gorro,.busca .brazo{transform-box:view-box}
+.busca .cara{transform-origin:150px 92px}
+.busca .gorro{transform-origin:150px 48px}
+.busca .bi{transform-origin:110px 92px}.busca .bd{transform-origin:190px 92px}
+.busca .boca-feliz,.busca .boca-ups,.busca .ojos-feliz{opacity:0}
+.busca.mira .torso{animation:none;transform:translate(var(--lado),-10px) rotate(var(--giro))}
+.busca.mira .boca-ups{opacity:1}
+.busca.celebra .torso{animation:brinca .46s cubic-bezier(.3,0,.4,1) 4 alternate}
+.busca.celebra .bi{animation:saludaI .23s ease-in-out 8 alternate}
+.busca.celebra .bd{animation:saludaD .23s ease-in-out 8 alternate}
+.busca.celebra .gorro{animation:gorroVuela .92s var(--ease-out) 2}
+.busca.celebra .ojos-s{opacity:0}
+.busca.celebra .ojos-feliz,.busca.celebra .boca-feliz,.busca.ups .boca-ups{opacity:1}
+.busca.ups .torso{animation:none;transform:translateY(9px)}
+.busca.ups .cara{animation:niega .3s ease-in-out 5 alternate}
+.busca.ups .gorro{animation:gorroCae 1.7s var(--ease-out)}
+.busca.ups .bi{animation:manoI 1.7s var(--ease-out)}
+.busca.ups .bd{animation:manoD 1.7s var(--ease-out)}
+@keyframes brinca{from{transform:translateY(4px) scale(1.04,.95)}to{transform:translateY(-22px) scale(.98,1.04)}}
+@keyframes saludaI{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+@keyframes saludaD{from{transform:rotate(14deg)}to{transform:rotate(-12deg)}}
+@keyframes gorroVuela{0%,100%{transform:none}45%{transform:translateY(-20px) rotate(14deg)}}
+@keyframes gorroCae{0%{transform:translateY(-8px)}18%,72%{transform:translateY(13px) rotate(-5deg)}100%{transform:none}}
+@keyframes niega{from{transform:translateX(-4px) rotate(-5deg)}to{transform:translateX(4px) rotate(5deg)}}
+@keyframes manoI{0%,100%{transform:none}20%,75%{transform:rotate(26deg)}}
+@keyframes manoD{0%,100%{transform:none}20%,75%{transform:rotate(-26deg)}}
+
+/* --- perder una vida: el corazón crece, se parte en dos y las mitades caen --- */
+.vidas{gap:.4rem}
+.vidas svg{width:24px;height:24px;overflow:visible}
+.vidas svg.gastada{opacity:1;transform:none}
+.vidas .hueco{fill:none;stroke:var(--foil);stroke-width:1.6;opacity:.35}
+.vidas .mitad{transform-box:view-box;transform-origin:12px 20px;fill:var(--foil)}
+.vidas .gastada .mitad{opacity:0}
+.vidas .rompe{position:relative;z-index:3}
+.vidas .rompe .mitad{animation:1.5s cubic-bezier(.4,0,.5,1) both}
+.vidas .rompe .mi{animation-name:parteI}.vidas .rompe .md{animation-name:parteD}
+.vidas .susto{animation:susto .11s linear .5s 8 alternate}
+.vidas .ultima:not(.rompe) .mitad{animation:ultima .7s ease-in-out infinite alternate}
+@keyframes parteI{0%{opacity:1;fill:#e9b949;transform:none}18%{transform:scale(2.3);fill:#e01b3c}28%{transform:scale(1.9)}38%{transform:scale(2.5);fill:#e01b3c}48%{opacity:1;transform:translateX(-7px) scale(2.3) rotate(-16deg);fill:#e01b3c}100%{opacity:0;transform:translate(-26px,74px) scale(1.7) rotate(-110deg);fill:#8f0b20}}
+@keyframes parteD{0%{opacity:1;fill:#e9b949;transform:none}18%{transform:scale(2.3);fill:#e01b3c}28%{transform:scale(1.9)}38%{transform:scale(2.5);fill:#e01b3c}48%{opacity:1;transform:translateX(7px) scale(2.3) rotate(16deg);fill:#e01b3c}100%{opacity:0;transform:translate(26px,82px) scale(1.7) rotate(120deg);fill:#8f0b20}}
+@keyframes susto{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
+@keyframes ultima{to{transform:scale(1.18);fill:#e01b3c}}
+
+/* --- guirnalda: una esfera por pieza; se enciende con el dibujo de lo que encontró --- */
+.armado{grid-template-columns:86px minmax(0,1fr)}
+.guirnalda{display:block;width:100%;height:auto;overflow:visible}
+.guirnalda .esfera{transform-box:view-box;animation:mece 3s ease-in-out infinite alternate}
+.guirnalda .esfera:nth-of-type(even){animation-delay:-1.5s}
+.guirnalda .bola{fill:rgba(243,234,210,.07);stroke:#6f8f7f;stroke-width:1.6}
+.guirnalda .tapita{fill:#6f8f7f}
+.guirnalda .on .bola{fill:var(--c);stroke:#fff3cf}
+.guirnalda .on .tapita{fill:var(--foil)}
+.guirnalda .luz{fill:var(--foil-soft);opacity:0}
+.guirnalda .on .luz{opacity:.2}
+.guirnalda .sigue .bola{animation:llama 1.1s ease-in-out infinite alternate}
+.guirnalda .nueva{animation:prende 1.1s var(--ease-out)}
+.guirnalda .nueva .luz{animation:fulgor 1.1s ease-out}
+@keyframes mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes llama{to{stroke:var(--foil);fill:rgba(233,185,73,.2)}}
+@keyframes prende{0%{transform:rotate(-26deg)}30%{transform:rotate(20deg)}60%{transform:rotate(-12deg)}100%{transform:none}}
+@keyframes fulgor{0%{opacity:0}35%{opacity:.85}100%{opacity:.2}}
+
+@media (prefers-reduced-motion: reduce){
+  .escenario *,.busca *,.vidas *,.guirnalda *{animation:none!important}
+  .premio.cierra .sube,.travesura.cierra .sube{opacity:0;transition:opacity .2s ease}
+  .polvo,.cosa .g-entera,.cosa .g-uno,.cosa .rodolfo,.cosa .migas,.cosa .hollin,.cosa .lagrima{display:none!important}
+  .busca.mira .torso,.busca.ups .torso{transform:none}
+}
