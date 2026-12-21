@@ -4,7 +4,7 @@
 // Mientras ABIERTO sea false, ella solo ve la conversación, que se repite. Para abrirlo: ABIERTO = true.
 // Mario puede entrar antes con ?clave=…; aquí solo está la huella de esa clave, no la clave.
 (() => {
-  const ABIERTO = false;
+  const ABIERTO = true;
   const CLAVE = "2781879d1b6485a97688b58370d951872434c0c74016055d5484db1b514b2e57";
 
   const esMario = () => {

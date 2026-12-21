@@ -3,7 +3,7 @@
 // con intentos limitados. Al completarlo sale la sorpresa y luego lo guarda en el saco.
 // Se arranca desde index.html con window.Juego.start().
 (() => {
-  const GUARDA = "juego-amor-v3";
+  const GUARDA = "juego-amor-v4";
   const INTENTOS = 3; // equivocaciones permitidas antes de que el viejito ayude
 
   const PIEZAS = [
