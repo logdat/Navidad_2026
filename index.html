@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#0f4d3a">
 <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="juego.css?v=21">
-<link rel="stylesheet" href="mia.css?v=21">
-<link rel="stylesheet" href="bloqueo.css?v=21">
+<link rel="stylesheet" href="juego.css?v=22">
+<link rel="stylesheet" href="mia.css?v=22">
+<link rel="stylesheet" href="bloqueo.css?v=22">
 <style>
 @font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/caveat-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/caveat-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -338,12 +338,13 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
   // Abrir la página con ?reiniciar borra el progreso guardado en este aparato y la deja como nueva.
   if (/[?&]reiniciar\b/.test(location.search)) {
     try { localStorage.clear(); sessionStorage.clear(); } catch {}
-    location.replace(location.pathname + "?nuevo=" + Date.now()); // dirección distinta = el celular baja la versión nueva
+    const clave = location.search.match(/[?&]clave=[a-z0-9]+/);
+    location.replace(location.pathname + "?nuevo=" + Date.now() + (clave ? "&" + clave[0].slice(1) : "")); // dirección distinta = el celular baja la versión nueva
   }
 </script>
-<script src="bloqueo.js?v=21"></script>
-<script src="juego.js?v=21"></script>
-<script src="mia.js?v=21"></script>
+<script src="bloqueo.js?v=22"></script>
+<script src="juego.js?v=22"></script>
+<script src="mia.js?v=22"></script>
 
 <script>
 (() => {
@@ -364,6 +365,7 @@ body.open .scene{opacity:.28;transition:opacity .8s ease 1s}
   const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
   const normPass = norm;
   // Pure-JS SHA-256 so the check also works where crypto.subtle is missing (file://, old browsers).
+  window.sha256 = sha256; // lo usa bloqueo.js
   function sha256(str){const K=[];let n=2,c=0;const pr=x=>{for(let d=2;d*d<=x;d++)if(x%d===0)return false;return true};const H=[];while(c<64){if(pr(n)){if(c<8)H[c]=(Math.pow(n,1/2)*4294967296)|0;K[c++]=(Math.pow(n,1/3)*4294967296)|0}n++}const b=unescape(encodeURIComponent(str));const w=[];const l=b.length*8;for(let i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>5]|=0x80<<(24-l%32);w[(((l+64)>>9)<<4)+15]=l;const h=H.slice();for(let j=0;j<w.length;j+=16){const W=[];let [a,bb,cc,d,e,f,g,hh]=h;for(let i=0;i<64;i++){if(i<16)W[i]=w[j+i]|0;else{const x=W[i-15],y=W[i-2];W[i]=(((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+W[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+W[i-16])|0}const t1=(hh+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&f)^(~e&g))+K[i]+W[i])|0;const t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&bb)^(a&cc)^(bb&cc)))|0;hh=g;g=f;f=e;e=(d+t1)|0;d=cc;cc=bb;bb=a;a=(t1+t2)|0}h[0]=(h[0]+a)|0;h[1]=(h[1]+bb)|0;h[2]=(h[2]+cc)|0;h[3]=(h[3]+d)|0;h[4]=(h[4]+e)|0;h[5]=(h[5]+f)|0;h[6]=(h[6]+g)|0;h[7]=(h[7]+hh)|0}return h.map(v=>(v>>>0).toString(16).padStart(8,"0")).join("")}
   const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 

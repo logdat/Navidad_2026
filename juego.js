@@ -392,13 +392,13 @@
   }
 
   window.Juego = {
-    start(desbloqueado = false) {
+    start() {
       raiz = document.getElementById("juego");
       mesa = raiz.querySelector(".mesa");
       raiz.setAttribute("aria-hidden", "false");
       document.body.classList.add("jugando");
-      // Antes del lunes 21 de diciembre: el taller del viejito, todavía buscando el regalo.
-      if (!desbloqueado && window.Bloqueo && window.Bloqueo.activo()) return window.Bloqueo.mostrar(mesa, () => window.Juego.start(true));
+      // Mientras esté bloqueado: el taller del viejito, todavía buscando el regalo.
+      if (window.Bloqueo && window.Bloqueo.activo()) return window.Bloqueo.mostrar(mesa);
       if (!s.empezado) return intro();
       if (s.fase === "sorpresa") { busqueda("¡Ya tienes todas las piezas!", "bien"); return setTimeout(sorpresa, 600); }
       if (s.fase === "guardar") return guardar();

@@ -1,14 +1,14 @@
-// Bloqueo del regalo de Amor hasta el lunes 21 de diciembre de 2026.
-// Si entra antes, ve el taller del viejito pascuero: él escarba en la pila de regalos y conversa
-// con dos duendes que no se acuerdan dónde quedó su regalo. Hay una cuenta regresiva y, cuando
-// llega el día, aparece el botón para abrirlo.
-// Para probar otro día: agregar ?fecha=2026-12-21 a la dirección.
+// Bloqueo del regalo de Amor. Mientras ABIERTO sea false, ella ve el taller del viejito pascuero:
+// él escarba en la pila de regalos y conversa con dos duendes que no se acuerdan dónde quedó.
+// Para abrirlo para ella: cambiar ABIERTO a true.
+// Mario puede entrar antes con ?clave=…; aquí solo está la huella de esa clave, no la clave.
 (() => {
-  const ABRE = new Date(2026, 11, 21, 0, 0, 0); // lunes 21 de diciembre, hora del aparato
+  const ABIERTO = false;
+  const CLAVE = "2781879d1b6485a97688b58370d951872434c0c74016055d5484db1b514b2e57";
 
-  const ahora = () => {
-    const m = location.search.match(/[?&]fecha=(\d{4})-(\d{2})-(\d{2})/);
-    return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date();
+  const esMario = () => {
+    const m = location.search.match(/[?&]clave=([a-z0-9]+)/);
+    try { return !!m && window.sha256(m[1]) === CLAVE; } catch { return false; }
   };
 
   // Quién habla, en qué pose queda el viejito y qué dice.
@@ -27,7 +27,7 @@
     { q: "d2", pose: "escucha", t: "Eeeh… Rodolfo se la llevó para jugar." },
     { q: "d1", pose: "escucha", t: "¡Yo lo vi! Ahora está escondido detrás de las galletas de Navidad." },
     { q: "santa", pose: "busca", t: "Ya, ya, tranquilos. Lo encontramos, lo envolvemos de nuevo y queda perfecto." },
-    { q: "santa", pose: "habla", t: "Amor, ¿me ayudas? Vuelve el lunes 21 y lo buscamos juntos entre todos estos regalos." }
+    { q: "santa", pose: "habla", t: "Amor, ¿me ayudas? Vuelve prontito y lo buscamos juntos entre todos estos regalos." }
   ];
 
   const duende = (clase, x, y, gorro) => `
@@ -120,14 +120,10 @@
       <rect x="204" y="134" width="34" height="18" rx="3" fill="#f3ead2"/><rect x="218" y="134" width="6" height="18" fill="#0f4d3a"/>
     </svg>`;
 
-  const dias = n => n === 1 ? "1 día" : n + " días";
-  const horas = n => n === 1 ? "1 hora" : n + " horas";
-  const minutos = n => n === 1 ? "1 minuto" : n + " minutos";
-
   // Punto (en coordenadas del dibujo) de donde sale la nube de cada uno: arriba de su cabeza.
   const ANCLA = { santa: [131, 30], d1: [46, 98], d2: [264, 54] };
 
-  function mostrar(mesa, alAbrir) {
+  function mostrar(mesa) {
     mesa.className = "mesa bloqueo";
     mesa.innerHTML = `
       <h2>Tu regalo todavía no está listo</h2>
@@ -143,8 +139,7 @@
         <p class="sr" role="status" aria-live="polite"></p>
       </div>
       <button class="pasar" type="button">Siguiente ›</button>
-      <p class="abre">El <b>lunes 21 de diciembre</b> podrás ayudarlo a buscarlo</p>
-      <p class="falta"></p>`;
+      <p class="abre"><b>Muy pronto</b> podrás ayudarlo a buscarlo</p>`;
 
     const taller = mesa.querySelector(".taller");
     const escena = mesa.querySelector(".escena-taller");
@@ -152,10 +147,9 @@
     const quien = nube.querySelector(".quien"), dicho = nube.querySelector(".dicho"), resto = nube.querySelector(".resto");
     const puffs = [...mesa.querySelectorAll(".puff")];
     const anuncio = mesa.querySelector(".sr");
-    const falta = mesa.querySelector(".falta");
     const d1 = escena.querySelector(".d1"), d2 = escena.querySelector(".d2");
     const lento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let i = -1, letra = 0, escribiendo = false, reloj = null, cuenta = null;
+    let i = -1, letra = 0, escribiendo = false, reloj = null;
 
     const vivo = () => mesa.contains(escena);
 
@@ -240,20 +234,6 @@
     taller.onclick = sigue;
     mesa.querySelector(".pasar").onclick = sigue;
 
-    function actualiza() {
-      if (!vivo()) return clearInterval(cuenta);
-      const ms = ABRE - ahora();
-      if (ms <= 0) {
-        clearInterval(cuenta); clearTimeout(reloj);
-        mesa.querySelector(".abre").innerHTML = "¡Ya es <b>21 de diciembre</b>! El viejito te necesita";
-        falta.innerHTML = `<button class="empezar" type="button">Ayudarlo a buscar</button>`;
-        falta.querySelector(".empezar").onclick = alAbrir;
-        return;
-      }
-      const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-      falta.textContent = d > 0 ? `Faltan ${dias(d)} y ${horas(h)}` : `Faltan ${horas(h)} y ${minutos(m)}`;
-    }
-
     const alCambiarVisibilidad = () => {
       if (!vivo()) return document.removeEventListener("visibilitychange", alCambiarVisibilidad);
       escena.classList.toggle("pausa", document.hidden);
@@ -265,9 +245,7 @@
     addEventListener("resize", alRedimensionar);
 
     requestAnimationFrame(() => di(0));
-    actualiza();
-    cuenta = setInterval(actualiza, 20000);
   }
 
-  window.Bloqueo = { activo: () => ahora() < ABRE, mostrar };
+  window.Bloqueo = { activo: () => !ABIERTO && !esMario(), mostrar };
 })();
